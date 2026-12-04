@@ -31,7 +31,7 @@
   <link rel="icon" href="/icons/icon-small.svg?v=dd78de96" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preload" href="/images/demo-poster.webp?v=455dd9f2" as="image" type="image/webp">
-  <link rel="stylesheet" href="/styles.css?v=7f837502">
+  <link rel="stylesheet" href="/styles.css?v=1c1e76e5">
 
   <script src="/main.js?v=2aa25f68" defer></script>
   <!-- Privacy-friendly analytics by Plausible. Its setup is in /analytics.js (the CSP allows no inline scripts). -->
@@ -53,6 +53,7 @@
           <li><a href="#app">The app</a></li>
           <li><a href="#pricing">Pricing</a></li>
           <li><a href="#faq">FAQ</a></li>
+          <li><a href="#blog">Blog</a></li>
         </ul>
       </nav>
       <a class="btn btn-small btn-primary" href="#get-started" data-track="download-nav">Download</a>
@@ -443,6 +444,55 @@
             <p><a href="https://jweatherby.dev">jweatherby.dev</a>, one person. The code is public on GitHub, and it changes often.</p>
           </details>
         </div>
+      </div>
+    </section>
+
+    <!-- Blog -->
+    <section class="section alt" id="blog" aria-labelledby="blog-title">
+      <div class="wrap">
+        <h2 id="blog-title">From the blog</h2>
+        <p class="section-lede">Why Remry exists, and how it gets used, from the person who builds it.</p>
+        <div class="posts">
+          <a class="post post-featured" href="https://blog.jweatherby.dev/p/the-principles-remry-applies-from" data-track="blog-featured">
+            <p class="post-meta"><span class="post-tag">Featured</span> <time datetime="2026-11-04">Nov 4, 2026</time></p>
+            <h3>Notes that scale</h3>
+            <p>Five principles from a 300-person Notion workspace, rebuilt for one person and Claude.</p>
+            <ul class="post-points" aria-label="The five principles">
+              <li>Timeliness</li>
+              <li>Feedback loops</li>
+              <li>Audience and dashboards</li>
+              <li>Reporting</li>
+              <li>Keep it simple, avoid sprawl</li>
+            </ul>
+            <blockquote class="post-quote"><span class="you">You:</span> The search rewrite is done. Write up what we built as a wiki page.</blockquote>
+            <p class="post-quote-note">One sentence closes the feedback loop: Claude writes the page from the project’s notes and docs.</p>
+            <span class="post-more">Read the post <span aria-hidden="true">→</span></span>
+          </a>
+          <ul class="post-list">
+            <li>
+              <a class="post" href="https://blog.jweatherby.dev/p/the-notebook-that-ended-up-holding" data-track="blog-post">
+                <p class="post-meta"><time datetime="2026-11-19">Nov 19, 2026</time></p>
+                <h3>Managing information overload: keeping your local notes up to date</h3>
+                <p>Sync docs: a Claude prompt and linked sources that keep a brief current.</p>
+              </a>
+            </li>
+            <li>
+              <a class="post" href="https://blog.jweatherby.dev/p/i-accidentally-built-the-ultimate" data-track="blog-post">
+                <p class="post-meta"><time datetime="2026-11-13">Nov 13, 2026</time></p>
+                <h3>I accidentally built the ultimate notebook</h3>
+                <p>Unhappy with the options, I ended up with a notebook that changed how I work.</p>
+              </a>
+            </li>
+            <li>
+              <a class="post" href="https://blog.jweatherby.dev/p/why-i-built-remry" data-track="blog-post">
+                <p class="post-meta"><time datetime="2026-10-28">Oct 28, 2026</time></p>
+                <h3>Why I built Remry</h3>
+                <p>A notebook for the classic org structure, filed and organized by Claude.</p>
+              </a>
+            </li>
+          </ul>
+        </div>
+        <p class="posts-all"><a href="https://blog.jweatherby.dev" data-track="blog-all">All posts on jw.dev</a></p>
       </div>
     </section>
   </main>
