@@ -249,7 +249,7 @@ code { font-family: var(--mono); font-size: 0.88em; overflow-wrap: anywhere; }
 .price { margin: 4px 0 8px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 8px; }
 .amount { font-size: 2.6rem; font-weight: 800; letter-spacing: -0.03em; }
 .per { color: var(--muted); }
-.price-cad { color: var(--muted); flex-basis: 100%; font-size: 0.95rem; }
+.price-alt { color: var(--muted); flex-basis: 100%; font-size: 0.95rem; }
 .price-note { font-size: 0.95rem; }
 .checks { list-style: none; padding: 0; margin: 8px 0 24px; display: grid; gap: 10px; }
 .checks li { position: relative; padding-left: 28px; }

@@ -16,8 +16,8 @@ public/
 
 ## Pricing
 
-Pro shows the founding price ($40 USD / $50 CAD a year, locked in while you renew) and the later
-price ($60 USD / $80 CAD) as a future price, not struck through, since no one has paid it yet.
+Pro shows the founding price in Canadian dollars first ($50 CAD / $40 USD a year, locked in while you
+renew) and the later price ($80 CAD / $60 USD) as a future price, not struck through, since no one has paid it yet.
 
 ## Phones
 
