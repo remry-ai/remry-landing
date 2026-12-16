@@ -115,15 +115,15 @@
     <!-- The first question people ask about the H1 -->
     <section class="answer" aria-labelledby="answer-title">
       <div class="wrap narrow">
-        <p><strong id="answer-title">Doesn’t Claude already have memory?</strong> It decides what to keep and summarises it. Remry keeps what you said, where you can see it.</p>
+        <p><strong id="answer-title">Doesn’t Claude already have memory?</strong> It does, but it decides what’s worth keeping and summarizes it. Remry keeps your actual notes, and you can open them up and read them.</p>
       </div>
     </section>
 
     <!-- Problem -->
     <section class="section problem" aria-labelledby="problem-title">
       <div class="wrap narrow">
-        <h2 id="problem-title">Your version, not the team’s.</h2>
-        <p class="big">Which team owns what, and why you chose that vendor. <span class="muted">Your team’s tools don’t hold your version of it.</span></p>
+        <h2 id="problem-title">Why I built it</h2>
+        <p class="big">I took on four new teams and was drowning in information. Who owned what, why we’d picked that vendor. <span class="muted">None of the tools I tried worked for me, so I built one.</span></p>
       </div>
     </section>
 
@@ -133,20 +133,20 @@
         <h2 id="how-title">How it works</h2>
         <ol class="beats">
           <li>
-            <h3>You talk, Claude files.</h3>
-            <p>Say “Dana moved from Platform to Payments” and Claude makes the change. No forms.</p>
+            <h3>Just tell Claude</h3>
+            <p>Say “Dana moved from Platform to Payments” and Claude updates her page. No more forms to fill out.</p>
           </li>
           <li>
-            <h3>It doesn’t forget.</h3>
-            <p>It keeps what you said, word for word, and Claude looks it up when you ask.</p>
+            <h3>Find it months later</h3>
+            <p>Ask “what do I know about Dana?” and you get your own notes back, in your own words.</p>
           </li>
           <li>
-            <h3>It keeps the shape of things.</h3>
-            <p>People have managers, projects have owners, goals have dated check-ins. So “what depends on the payments API?” gets the same answer every time.</p>
+            <h3>Everything’s linked</h3>
+            <p>People have managers, projects have owners and goals have check-ins, so Claude can work out what depends on the payments API.</p>
           </li>
           <li>
             <h3>Your notebook stays on your computer.</h3>
-            <p>It lives in a folder on your Mac or PC, with no accounts and no cloud sync. Claude reads what it needs to answer you, and that goes to Anthropic like the rest of your chat.</p>
+            <p>It lives in a folder on your Mac or PC. When Claude reads something to answer you, that goes to Anthropic like the rest of your chat.</p>
           </li>
         </ol>
       </div>
@@ -173,7 +173,7 @@
           <article class="case">
             <h3>After a 1:1</h3>
             <blockquote><span class="you">You:</span> Note that Dana wants to lead the migration. She’d change the on-call rotation first. Remind me to book a 1:1.</blockquote>
-            <p>Both land in the panel beside Dana’s page: the note dated, in your words, and the todo above it. Months later, “what do I know about Dana?” returns her notes, todos and docs.</p>
+            <p>You’ll see both beside Dana’s page: your note with its date, and the todo above it.</p>
             <a class="zoom" href="/images/person-1600.png?v=3325f256"><span class="sr-only">Open full size: </span>
             <picture>
               <source media="(max-width: 640px)" type="image/webp" srcset="/images/person-m.webp?v=a03440af" width="780" height="1120">
@@ -186,7 +186,7 @@
           <article class="case">
             <h3>Goals and check-ins</h3>
             <blockquote><span class="you">You:</span> Platform’s H2 goal is p95 latency under 200ms, from 480. We’re at 310 now.</blockquote>
-            <p>Each check-in adds to the history instead of overwriting it, and a goal that trails its pace is flagged “Behind pace”.</p>
+            <p>Every check-in is kept, so you can see how the goal got here. If it’s falling behind, it’s marked “Behind pace”.</p>
             <a class="zoom" href="/images/goal-1600.png?v=a956508c"><span class="sr-only">Open full size: </span>
             <picture>
               <source media="(max-width: 640px)" type="image/webp" srcset="/images/goal-m.webp?v=dfd8c1be" width="780" height="1560">
@@ -210,7 +210,7 @@
           </article>
         </div>
         <h2 id="builtin-title" class="cases-title">Briefs, spreadsheets and drawings</h2>
-        <p class="section-lede">A doc or wiki page can also be a brief kept in step with its sources, a spreadsheet or a drawing. Claude writes those too.</p>
+        <p class="section-lede">A doc or wiki page can also be a spreadsheet, a drawing, or a brief that Claude can refresh when its sources change.</p>
         <div class="cases">
           <article class="case case-wide">
             <h3>A brief from several sources <span class="pro-tag">Pro</span></h3>
@@ -333,10 +333,10 @@
           </li>
           <li>
             <h3>No AI keys</h3>
-            <p>Claude works on it from outside, and the AI features in the app run your own assistant. What Claude reads goes to Anthropic, like the rest of your chat. With another assistant, it goes to that assistant’s provider.</p>
+            <p>Claude works on it from outside, and the AI features in the app run your own assistant. Whatever your assistant reads goes to its provider.</p>
           </li>
           <li>
-            <h3>Few requests, all listed</h3>
+            <h3>What goes over the network</h3>
             <p>No analytics, and nothing sent about you. The desktop app checks GitHub for updates, which you can turn off. A note that links to an image on the web loads that image. The rest happen only when you ask, such as sharing a drawing or using the AI features. <a href="https://github.com/remry-ai/remry/blob/main/docs/security.md#outbound-network">The full list</a></p>
           </li>
           <li>
@@ -381,9 +381,9 @@
             <p class="price-note">Founding price, locked in while you renew. Goes to $60 USD / $80 CAD later.</p>
             <ul class="checks">
               <li><strong>AI in the app:</strong> chat about any page, <code>/ask</code> your notebook, and turn a PDF into a doc, run by your own Claude Code</li>
-              <li><strong>Sync docs:</strong> briefs kept in step with their sources, refreshed in one click</li>
+              <li><strong>Sync docs:</strong> briefs you can refresh from their sources in one click</li>
               <li><strong>Unlimited drawings</strong></li>
-              <li><strong>Branding:</strong> your organisation’s colours and icon, on screen and in PDFs</li>
+              <li><strong>Branding:</strong> your organization’s colours and icon, on screen and in PDFs</li>
               <li><strong>Other devices:</strong> open Remry on your phone or another computer</li>
             </ul>
             <a class="btn btn-primary" href="https://buy.stripe.com/bJefZg54rbNLa0H1sb0Jq01" data-track="buy-pro">Buy Remry Pro</a>
@@ -428,7 +428,7 @@
           </details>
           <details>
             <summary>Which platforms does it run on?</summary>
-            <p>Apple silicon Macs and Windows (x64). Both are code-signed: the Mac app is notarized by Apple, and the Windows installer is signed by its publisher.</p>
+            <p>Apple silicon Macs and Windows (x64). Both are code-signed: the Mac app is notarized by Apple, and the Windows installer is signed by me, James Weatherby.</p>
           </details>
           <details>
             <summary>Can I open it on my phone or another computer?</summary>
@@ -448,7 +448,7 @@
           </details>
           <details>
             <summary>Who makes it?</summary>
-            <p><a href="https://jweatherby.dev">jweatherby.dev</a>, one person. The code is public on GitHub, and it changes often.</p>
+            <p>Me, <a href="https://jweatherby.dev">Jamie</a>. I manage engineering teams in Toronto, and I run my work and home life out of Remry. The code is public on <a href="https://github.com/remry-ai/remry">GitHub</a>, and it changes often.</p>
           </details>
         </div>
       </div>
@@ -458,7 +458,7 @@
     <section class="section alt" id="blog" aria-labelledby="blog-title">
       <div class="wrap">
         <h2 id="blog-title">From the blog</h2>
-        <p class="section-lede">Why Remry exists, and how it gets used, from the person who builds it.</p>
+        <p class="section-lede">Why I built Remry, and how I use it.</p>
         <div class="posts">
           <a class="post post-featured" href="https://blog.jweatherby.dev/p/the-principles-remry-applies-from" data-track="blog-featured">
             <p class="post-meta"><span class="post-tag">Featured</span> <time datetime="2026-11-04">Nov 4, 2026</time></p>
