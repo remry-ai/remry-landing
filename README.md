@@ -64,8 +64,10 @@ named by their `data-track` attributes; add those names as goals in Plausible to
 The screenshots and demos are recorded from the real app, not copied from Remry's README, so
 they follow the current layout. `tools/demo/build.sh` remakes all of them:
 
-1. It fills a throwaway notebook (`tools/demo/.data`) with a demo team (`seed.py`), then makes
-   each example's change with the Remry CLI, what Claude does over MCP (`finish.py`).
+1. It fills a throwaway notebook with a demo team (`seed.py`), then makes each example's change
+   with the Remry CLI, what Claude does over MCP (`finish.py`). Remry runs with `APP_ENV=test`,
+   so the notebook is in the clone's `data/test` (wiped each run, as the integration tests do)
+   and a key signed with Remry's test-only key turns on Pro, which the sync brief needs.
 2. It cuts the pieces of the app each example changed, at 3x (`crops.js`), and takes the stills
    at both sizes (`shots.js`).
 3. It draws the demo from `story.html`: each example's prompt, then the pieces it changed

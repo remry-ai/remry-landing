@@ -1,8 +1,7 @@
-"""Call the Remry CLI against the scratch data folder and return its value."""
+"""Call the Remry CLI against the demo notebook (APP_ENV=test: the clone's data/test, see fresh.sh) and return its value."""
 import json, os, subprocess, sys
 REPO = os.environ.get("REMRY_REPO", os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "remry"))
-ENV = dict(os.environ, PATH=os.path.expanduser("~/.bun/bin") + ":" + os.environ["PATH"],
-           XDG_DATA_HOME=os.path.join(os.path.dirname(os.path.abspath(__file__)), ".data"))
+ENV = dict(os.environ, PATH=os.path.expanduser("~/.bun/bin") + ":" + os.environ["PATH"], APP_ENV="test")
 def call(proc, **inp):
     r = subprocess.run([f"{REPO}/bin/remry", proc, "--input", json.dumps(inp)], cwd=REPO, env=ENV,
                        capture_output=True, text=True)

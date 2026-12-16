@@ -45,15 +45,18 @@ call("doc.update", id=doc, content=md)
 
 # 7. A sync doc: one brief from three sources, with where they disagree.
 checkout = ids["New checkout"]
-brief = call("doc.add", entityType="PROJECT", entityId=checkout, title="New checkout brief")["id"]
-ids["New checkout brief"] = brief
-call("doc.update", id=brief, content=open(os.path.join(HERE, "brief.md")).read(),
+# The prompt goes on the project, which makes its sync doc ("New checkout brief"); the links are its sources.
+call("sync.setPrompt", entityType="PROJECT", entityId=checkout,
      prompt="PRD: scope and launch plan. Linear: status, dates and open issues. Pricing sheet: the tiers only. "
             "Flag any disagreement on dates or scope.")
+links = []
 for url, title in [("https://www.notion.so/acme/New-checkout-PRD-6f1c2a9e4b7d4e0f9a3b5c8d7e6f1a2b", "Notion: New checkout PRD"),
                    ("https://linear.app/acme/project/new-checkout-3f9a1c2e", "Linear: New checkout"),
                    ("https://docs.google.com/spreadsheets/d/1aB2cD3eF4gH5iJ6kL7mN8oP9qR0sT/edit", "Sheets: Checkout pricing")]:
-    call("link.add", entityType="DOC", entityId=brief, url=url, title=title, synced=True)
+    links.append(call("link.add", entityType="PROJECT", entityId=checkout, url=url, title=title, syncSource=True)["id"])
+call("sync.save", entityType="PROJECT", entityId=checkout, content=open(os.path.join(HERE, "brief.md")).read(),
+     syncedLinkIds=links)
+ids["New checkout brief"] = next(d["id"] for d in call("doc.list", entityType="PROJECT", entityId=checkout) if d.get("isSync"))
 
 # 8. A spreadsheet page: the team's software, with formulas.
 money = {"type": "currency", "symbol": "$", "decimals": 0}

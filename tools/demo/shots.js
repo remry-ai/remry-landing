@@ -15,8 +15,11 @@ const scrollTo = (sel, block = 'start') => async (p) => {
   await p.evaluate(([s, b]) => document.querySelector(s)?.scrollIntoView({ block: b }), [sel, block]);
   await p.waitForTimeout(400);
 };
+// The project's Sync section starts folded: open it, then bring it to the top.
 const scrollToBanner = async (p) => {
-  await p.getByText('Sync now').first().evaluate((e) => e.closest('.card, section, article, div')?.parentElement?.scrollIntoView({ block: 'start' }));
+  await p.locator('section.sync-section h4 button').first().click();
+  await p.waitForTimeout(600);
+  await p.locator('section.sync-section').first().evaluate((e) => e.scrollIntoView({ block: 'start' }));
   await p.evaluate(() => window.scrollBy(0, -60));
   await p.waitForTimeout(400);
 };
@@ -29,7 +32,7 @@ const SHOTS = [
   { name: 'doc-charts', path: `/app/groups/${ids.Platform}?doc=${ids['Q3 review']}`, phone: scrollTo('canvas', 'center'), h: 700 },
   { name: 'home', path: '/app', h: 700 },
   { name: 'wiki-page', path: `/app/wiki/${ids.Datadog}`, h: 640 },
-  // The Sync banner (prompt, sources, Sync now) at the top, down to the Discrepancies on desktop.
+  // The Sync section (prompt and sources) at the top, then the brief, on desktop.
   { name: 'sync-brief', path: `/app/projects/${ids['New checkout']}?doc=${ids['New checkout brief']}`,
     desktop: scrollToBanner, h: 700 },
   { name: 'sheet', path: `/app/wiki/${ids.Software}`, h: 470 },
