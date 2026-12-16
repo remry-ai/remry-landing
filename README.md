@@ -8,9 +8,9 @@ public/
 ├── index.html      the page
 ├── styles.css      light and dark themes (tokens on :root)
 ├── main.js         picks the visitor's download (phones: send the link), the demo's pause button, analytics events
-├── analytics.js    analytics hook (a no-op until a provider is switched on)
+├── analytics.js    sets up Plausible and `remryTrack`, which main.js sends events through
 ├── _headers        Cloudflare Pages headers: CSP and caching
-├── images/         screenshots and the demo from remry/docs/images, resized, plus og.png
+├── images/         screenshots and the demo, recorded from the app (see Images), plus og.png
 └── 404.html, robots.txt, sitemap.xml, favicons, icons/
 ```
 
@@ -18,6 +18,15 @@ public/
 
 Pro shows the founding price ($40 USD / $50 CAD a year, locked in while you renew) and the later
 price ($60 USD / $80 CAD) as a future price, not struck through, since no one has paid it yet.
+
+## Phones
+
+Remry runs on a Mac or Windows computer, so on a phone `main.js` turns the hero's main button into
+**Send it to my computer**: it opens the phone's share sheet (`navigator.share`) with
+`https://remry.ai/`, so people can send it to themselves however they like. Where there's no share
+sheet it copies the link and says so. Nothing is collected and there's no backend. Clicks are sent
+as `send-to-computer`. Linux visitors get "Get it for Mac or Windows", which jumps to
+`#get-started`; Windows visitors get "Download for Windows".
 
 ## Newsletter
 
@@ -55,9 +64,9 @@ remry-landing → Custom domains → `remry.ai` (and `www.remry.ai`, redirecting
 
 Plausible (no cookies, no personal data). `index.html` loads `public/analytics.js`, which sets up
 Plausible's queue, then Plausible's script; `public/_headers` allows https://plausible.io in
-`script-src` and `connect-src`. Download, newsletter, Buy Pro and phone "Send it to my computer"
-clicks are sent as custom events
-named by their `data-track` attributes; add those names as goals in Plausible to see them.
+`script-src` and `connect-src`. Download, newsletter, Buy Pro, blog and phone "Send it to my
+computer" clicks are sent as custom events named by their `data-track` attributes (links and
+buttons); add those names as goals in Plausible to see them.
 
 ## Images
 
