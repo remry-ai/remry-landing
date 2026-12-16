@@ -131,7 +131,8 @@ code { font-family: var(--mono); font-size: 0.88em; overflow-wrap: anywhere; }
 }
 .hero-grid { display: grid; gap: 32px; align-items: center; }
 @media (min-width: 900px) { .hero-grid { grid-template-columns: 1.25fr 1fr; gap: 48px; } }
-.hero h1 { font-size: clamp(2.4rem, 1.4rem + 4.4vw, 4.25rem); letter-spacing: -0.035em; margin-bottom: 0.4em; text-wrap: balance; }
+.hero h1 { font-size: clamp(2.2rem, 1.2rem + 4.4vw, 3.75rem); letter-spacing: -0.035em; margin-bottom: 0.4em; text-wrap: balance; }
+.hero h1 .keep { white-space: nowrap; } /* breaks only between "AI memory you can" and "browse and manage" */
 .lede { font-size: clamp(1.1rem, 1rem + 0.5vw, 1.35rem); color: var(--night-muted); max-width: 36em; }
 .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin: 28px 0 14px; }
 .hero .btn-primary { background: var(--night-text); color: var(--night); }
