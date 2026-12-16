@@ -92,3 +92,5 @@ UI change, check the images, and commit `public/images`.
 Images are cached for a week, so every local link carries a hash of its file
 (`/images/demo.mp4?v=8655170d`). `build.sh` updates them; after changing any other file in
 `public/` by hand, run `python3 tools/version.py`. A link only changes when its file does.
+`og:image` and `twitter:image` are full URLs, which it leaves alone: after replacing `og.png`, set
+their `?v=` by hand to the first 8 characters of `sha256sum public/images/og.png`.

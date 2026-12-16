@@ -28,7 +28,8 @@ for page in PAGES:
     if not os.path.isfile(f):
         continue
     text = open(f).read()
-    # Absolute URLs (og:image) stay as they are: social sites cache by their own rules.
+    # Absolute URLs (og:image, twitter:image) are left alone. When og.png changes, set their ?v= by hand
+    # (the first 8 characters of its sha256), so sites that cached the old preview fetch the new one.
     # Only links in attributes and strings: after a quote, or after ", " in a srcset list.
     new = re.sub(r"(?<=[\"'])" + LINK.pattern + "|(?<=, )" + LINK.pattern, stamp_any, text)
     if new != text:
