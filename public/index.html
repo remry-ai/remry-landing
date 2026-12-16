@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Remry · AI memory you can browse and manage</title>
-  <meta name="description" content="Information moves faster than ever, and it’s hard to keep up. Remry files what you tell Claude under the right person, project or goal, on your own computer. Free for Mac and Windows.">
+  <meta name="description" content="You carry a lot in your head. Remry files what you tell Claude under the right person, project or goal, on your own computer. Free for Mac and Windows.">
   <link rel="canonical" href="https://remry.ai/">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#121519">
@@ -31,7 +31,7 @@
   <link rel="icon" href="/icons/icon-small.svg?v=dd78de96" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preload" href="/images/demo-poster.webp?v=1d018859" as="image" type="image/webp">
-  <link rel="stylesheet" href="/styles.css?v=97bce70c">
+  <link rel="stylesheet" href="/styles.css?v=7067cd65">
 
   <script src="/main.js?v=4e28d2a8" defer></script>
   <!-- Privacy-friendly analytics by Plausible. Its setup is in /analytics.js (the CSP allows no inline scripts). -->
@@ -66,7 +66,7 @@
       <div class="wrap hero-grid">
         <div class="hero-copy">
           <h1 id="hero-title"><span class="keep">AI memory you can</span> <span class="keep">browse and manage</span></h1>
-          <p class="lede">Information moves faster than ever, and it’s hard to keep up. Remry files what you tell Claude under the right person, project or goal, on your own computer.</p>
+          <p class="lede">You carry a lot in your head: who reports to whom, where each goal stands, what you promised after the last 1:1. Remry files what you tell Claude under the right person, project or goal, on your own computer.</p>
           <div class="cta-row">
             <a class="btn btn-primary btn-large" id="download-primary"
                href="https://github.com/remry-ai/remry/releases/latest/download/Remry-macos-arm64.dmg"
@@ -79,7 +79,7 @@
               <span class="btn-sub">Newsletter</span>
             </a>
           </div>
-          <p class="hero-note">Ready to use: no templates, no plugins.</p>
+          <p class="hero-note">Ready to use: no templates to build.</p>
           <p class="cta-alt" id="download-alt">
             Also for <a href="https://github.com/remry-ai/remry/releases/latest/download/Remry-windows-x64-setup.exe" data-track="download-hero-alt" data-platform="windows">Windows</a>.
             Works with Claude desktop, Cowork and Claude&nbsp;Code.
@@ -122,8 +122,8 @@
     <!-- Problem -->
     <section class="section problem" aria-labelledby="problem-title">
       <div class="wrap narrow">
-        <h2 id="problem-title">You carry a lot in your head.</h2>
-        <p class="big">Who reports to whom, which team owns what, where each goal stands, why you chose that vendor, what you promised after the last 1:1. <span class="muted">Your team’s tools don’t hold your version of it.</span></p>
+        <h2 id="problem-title">Your version, not the team’s.</h2>
+        <p class="big">Which team owns what, and why you chose that vendor. <span class="muted">Your team’s tools don’t hold your version of it.</span></p>
       </div>
     </section>
 
@@ -145,8 +145,8 @@
             <p>People have managers, projects have owners, goals have dated check-ins. So “what depends on the payments API?” gets the same answer every time.</p>
           </li>
           <li>
-            <h3>Nothing leaves your computer.</h3>
-            <p>Your notebooks live in a folder on your Mac or PC. You read them in an app beside Claude.</p>
+            <h3>Your notebook stays on your computer.</h3>
+            <p>It lives in a folder on your Mac or PC, with no accounts and no cloud sync. Claude reads what it needs to answer you, and that goes to Anthropic like the rest of your chat.</p>
           </li>
         </ol>
       </div>
@@ -213,9 +213,9 @@
         <p class="section-lede">A doc or wiki page can also be a brief kept in step with its sources, a spreadsheet or a drawing. Claude writes those too.</p>
         <div class="cases">
           <article class="case case-wide">
-            <h3>A brief from several sources</h3>
+            <h3>A brief from several sources <span class="pro-tag">Pro</span></h3>
             <blockquote><span class="you">You:</span> Make a Checkout brief from the PRD, the Linear project and the pricing sheet. Flag where they disagree.</blockquote>
-            <p>Claude reads each source, notes where each point came from, and lists where they disagree. The brief keeps its sources and prompt, so Claude can refresh it later, and each source shows when it was last read. With Pro, <strong>Sync now</strong> refreshes it from the app.</p>
+            <p>Claude reads each source, notes where each point came from, and lists where they disagree. The brief keeps its sources and prompt, so Claude can refresh it later, and each source shows when it was last read. Sync docs are part of Remry Pro, and <strong>Sync now</strong> refreshes one from the app.</p>
             <a class="zoom" href="/images/sync-brief-1600.png?v=25b789e6"><span class="sr-only">Open full size: </span>
             <picture>
               <source media="(max-width: 640px)" type="image/webp" srcset="/images/sync-brief-m.webp?v=f4bb500e" width="780" height="1400">
@@ -304,11 +304,11 @@
         <dl class="compare">
           <div>
             <dt>…a memory server, like Basic Memory?</dt>
-            <dd>Those store free text. Remry knows what a person, project and goal are, so it can answer “which goals are behind pace?” instead of searching for the word “goal”.</dd>
+            <dd>Those give Claude a general-purpose store of linked notes. Remry comes with org charts, project status and goal check-ins built in, so it can answer “which goals are behind pace?” from the data.</dd>
           </div>
           <div>
             <dt>…Obsidian, Notion or Apple Notes with an assistant connected?</dt>
-            <dd>There you build the structure and file every page yourself. In Remry the structure is built in, and Claude does the filing.</dd>
+            <dd>Claude can file things there too, but you design the structure first and keep it tidy. In Remry the structure is built in.</dd>
           </div>
           <div>
             <dt>…Linear, Notion or Lattice?</dt>
@@ -333,7 +333,11 @@
           </li>
           <li>
             <h3>No AI keys</h3>
-            <p>Claude works on it from outside, and the AI features in the app run your own Claude Code. Remry sends nothing about you or your notebooks. It checks for updates (you can turn that off), and reaches the internet otherwise only when you share a drawing, use the AI features, or a note links to an image on the web.</p>
+            <p>Claude works on it from outside, and the AI features in the app run your own assistant. What Claude reads goes to Anthropic, like the rest of your chat. With another assistant, it goes to that assistant’s provider.</p>
+          </li>
+          <li>
+            <h3>Few requests, all listed</h3>
+            <p>No analytics, and nothing sent about you. The desktop app checks GitHub for updates, which you can turn off. A note that links to an image on the web loads that image. The rest happen only when you ask, such as sharing a drawing or using the AI features. <a href="https://github.com/remry-ai/remry/blob/main/docs/security.md#outbound-network">The full list</a></p>
           </li>
           <li>
             <h3>Offline license key</h3>
@@ -377,7 +381,7 @@
             <p class="price-note">Founding price, locked in while you renew. Goes to $60 USD / $80 CAD later.</p>
             <ul class="checks">
               <li><strong>AI in the app:</strong> chat about any page, <code>/ask</code> your notebook, and turn a PDF into a doc, run by your own Claude Code</li>
-              <li><strong>Sync now:</strong> refresh a brief from its sources in one click</li>
+              <li><strong>Sync docs:</strong> briefs kept in step with their sources, refreshed in one click</li>
               <li><strong>Unlimited drawings</strong></li>
               <li><strong>Branding:</strong> your organisation’s colours and icon, on screen and in PDFs</li>
               <li><strong>Other devices:</strong> open Remry on your phone or another computer</li>
@@ -403,7 +407,7 @@
           </li>
           <li>
             <h3>Connect Claude</h3>
-            <p>Add the Remry plugin in Cowork’s <strong>Customize</strong>, or use the app’s <strong>Claude</strong> menu. <a href="https://github.com/remry-ai/remry/blob/main/docs/INSTALL.md#2-connect-claude">Guide</a></p>
+            <p>On a Mac, add the Remry plugin in Cowork’s <strong>Customize</strong> panel. On Windows, use the app’s <strong>Connect</strong> menu, which works on a Mac too. <a href="https://github.com/remry-ai/remry/blob/main/docs/INSTALL.md#2-connect-claude">Guide</a></p>
           </li>
           <li>
             <h3>Tell Claude about your team</h3>
@@ -420,7 +424,7 @@
         <div class="faq">
           <details>
             <summary>Which assistants does it work with?</summary>
-            <p>Claude, today: Claude desktop (Chat and Cowork) and Claude&nbsp;Code. Run Cowork sessions on your computer, not in the cloud, so Claude can reach your notebook. The AI features inside the app (Pro) run Claude&nbsp;Code or GitHub Copilot&nbsp;CLI.</p>
+            <p>Remry is built for Claude first: Claude desktop (Chat and Cowork) and Claude&nbsp;Code. The ChatGPT desktop app, Codex CLI and IBM Bob can connect too, but they don’t get the skill that teaches Claude how the notebook works. Run Cowork sessions on your computer, not in the cloud, so Claude can reach your notebook. The AI features inside the app (Pro) run Claude&nbsp;Code, GitHub Copilot&nbsp;CLI or IBM&nbsp;Bob.</p>
           </details>
           <details>
             <summary>Which platforms does it run on?</summary>
@@ -432,7 +436,7 @@
           </details>
           <details>
             <summary>What happens if my Pro license lapses?</summary>
-            <p>AI in the app, Sync now, branding and other devices lock, and you can’t add a fourth drawing. Your drawings stay editable, nothing else changes, and no data is lost.</p>
+            <p>AI in the app, branding and other devices lock. You can’t start a new sync doc, use Sync now or add a fourth drawing. Your sync docs and drawings stay: Claude can still refresh a sync doc, and drawings stay editable. Nothing else changes, and no data is lost.</p>
           </details>
           <details>
             <summary>Where is my data?</summary>
