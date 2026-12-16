@@ -7,7 +7,7 @@ Product claims come from Remry's README; keep them in step with it.
 public/
 ├── index.html      the page
 ├── styles.css      light and dark themes (tokens on :root)
-├── main.js         picks the visitor's download, the demo's pause button, analytics events
+├── main.js         picks the visitor's download (phones: send the link), the demo's pause button, analytics events
 ├── analytics.js    analytics hook (a no-op until a provider is switched on)
 ├── _headers        Cloudflare Pages headers: CSP and caching
 ├── images/         screenshots and the demo from remry/docs/images, resized, plus og.png
@@ -55,7 +55,8 @@ remry-landing → Custom domains → `remry.ai` (and `www.remry.ai`, redirecting
 
 Plausible (no cookies, no personal data). `index.html` loads `public/analytics.js`, which sets up
 Plausible's queue, then Plausible's script; `public/_headers` allows https://plausible.io in
-`script-src` and `connect-src`. Download, newsletter and Buy Pro clicks are sent as custom events
+`script-src` and `connect-src`. Download, newsletter, Buy Pro and phone "Send it to my computer"
+clicks are sent as custom events
 named by their `data-track` attributes; add those names as goals in Plausible to see them.
 
 ## Images

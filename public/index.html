@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Remry · Your mind palace, kept by Claude</title>
-  <meta name="description" content="Tell Claude who moved teams, what came up in a 1:1, where a goal stands. Claude files it in a notebook on your own computer, and looks it up when you ask. Free for Mac and Windows.">
+  <title>Remry · See and manage your AI memory</title>
+  <meta name="description" content="Tell Claude who moved teams, what came up in a 1:1, where a goal stands. It files each one on your own computer, and looks it up when you ask. Free for Mac and Windows.">
   <link rel="canonical" href="https://remry.ai/">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#121519">
@@ -13,29 +13,29 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Remry">
   <meta property="og:url" content="https://remry.ai/">
-  <meta property="og:title" content="Remry · Your mind palace, kept by Claude">
-  <meta property="og:description" content="Tell Claude about your team. It files it in a notebook on your computer and looks it up when you ask. Reporting lines, 1:1 notes, projects, goals and decisions.">
+  <meta property="og:title" content="Remry · See and manage your AI memory">
+  <meta property="og:description" content="Browsable, structured memory for Claude: people, teams, projects, goals and notes, linked together on your own computer.">
   <meta property="og:image" content="https://remry.ai/images/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Remry: your mind palace, kept by Claude. An isometric palace of stairs with people walking through it.">
+  <meta property="og:image:alt" content="Remry: see and manage your AI memory. People walking up and down an isometric building made of stairs.">
 
   <!-- Twitter / X -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Remry · Your mind palace, kept by Claude">
-  <meta name="twitter:description" content="Tell Claude about your team. It files it in a notebook on your computer and looks it up when you ask.">
+  <meta name="twitter:title" content="Remry · See and manage your AI memory">
+  <meta name="twitter:description" content="Browsable, structured memory for Claude: people, teams, projects, goals and notes, linked together on your own computer.">
   <meta name="twitter:image" content="https://remry.ai/images/og.png">
-  <meta name="twitter:image:alt" content="Remry: your mind palace, kept by Claude.">
+  <meta name="twitter:image:alt" content="Remry: see and manage your AI memory. People walking up and down an isometric building made of stairs.">
 
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/icons/icon-small.svg?v=dd78de96" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preload" href="/images/demo-poster.webp?v=455dd9f2" as="image" type="image/webp">
-  <link rel="stylesheet" href="/styles.css?v=1c1e76e5">
+  <link rel="stylesheet" href="/styles.css?v=628acdfb">
 
-  <script src="/main.js?v=2aa25f68" defer></script>
+  <script src="/main.js?v=53d6e7c2" defer></script>
   <!-- Privacy-friendly analytics by Plausible. Its setup is in /analytics.js (the CSP allows no inline scripts). -->
-  <script src="/analytics.js?v=48909262"></script>
+  <script src="/analytics.js?v=ed475155"></script>
   <script async src="https://plausible.io/js/pa-B9hl3Fn7Mvdir2z8viiwY.js"></script>
 </head>
 <body>
@@ -65,8 +65,8 @@
     <section class="hero" aria-labelledby="hero-title">
       <div class="wrap hero-grid">
         <div class="hero-copy">
-          <h1 id="hero-title">Your mind palace, kept&nbsp;by&nbsp;Claude.</h1>
-          <p class="lede">Tell Claude who moved teams, what came up in a 1:1, where a goal stands. Claude files it in a notebook on your own computer, and looks it up when you ask.</p>
+          <h1 id="hero-title">See and manage your AI&nbsp;memory</h1>
+          <p class="lede">Tell Claude who moved teams, what came up in a 1:1, where a goal stands. It files each one under the right person, project or goal, on your own computer, and looks it up when you ask.</p>
           <div class="cta-row">
             <a class="btn btn-primary btn-large" id="download-primary"
                href="https://github.com/remry-ai/remry/releases/latest/download/Remry-macos-arm64.dmg"
@@ -109,6 +109,13 @@
             </div>
           </div>
         </figure>
+      </div>
+    </section>
+
+    <!-- The first question people ask about the H1 -->
+    <section class="answer" aria-labelledby="answer-title">
+      <div class="wrap narrow">
+        <p><strong id="answer-title">Doesn’t Claude already have memory?</strong> It decides what to keep and summarises it. Remry keeps what you said, where you can see it.</p>
       </div>
     </section>
 
@@ -295,10 +302,6 @@
       <div class="wrap narrow">
         <h2 id="diff-title">How is this different from…</h2>
         <dl class="compare">
-          <div>
-            <dt>…your assistant’s own memory?</dt>
-            <dd>It decides what to keep and summarises it. Remry keeps what you said, where you can see it.</dd>
-          </div>
           <div>
             <dt>…a memory server, like Basic Memory?</dt>
             <dd>Those store free text. Remry knows what a person, project and goal are, so it can answer “which goals are behind pace?” instead of searching for the word “goal”.</dd>

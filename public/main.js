@@ -13,6 +13,25 @@
     return 'other';
   };
 
+  // The phone's share sheet, so people can send remry.ai to themselves (email, notes, AirDrop).
+  // Without it, copy the link and say so. Nothing is collected or sent anywhere by the site.
+  const LINK = 'https://remry.ai/';
+  const sendLink = async (button, status) => {
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: 'Remry', text: 'Remry: see and manage your AI memory', url: LINK });
+      } catch { /* closed the share sheet */ }
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(LINK);
+      button.querySelector('.btn-sub').textContent = 'Link copied';
+      status.textContent = 'Link copied: remry.ai. Paste it somewhere you’ll see it on your computer.';
+    } catch {
+      status.textContent = 'Open remry.ai on your Mac or Windows computer to download it.';
+    }
+  };
+
   const primary = document.getElementById('download-primary');
   const alt = document.getElementById('download-alt');
   const kind = platform();
@@ -26,15 +45,26 @@
       label.textContent = 'Download for Windows';
       sub.textContent = 'x64 · free';
       alt.innerHTML = `Also for <a href="${MAC}" data-track="download-hero-alt" data-platform="mac">Mac (Apple silicon)</a>.${tail}`;
-    } else if (kind === 'mobile' || kind === 'other') {
-      // Phones and Linux can't run it: send them to the section with both installers.
+    } else if (kind === 'mobile') {
+      // Phones can't run it: offer to send the link to the visitor's computer, however they like.
+      // A <button>, since it doesn't go anywhere; the click handler below tracks it.
+      const send = document.createElement('button');
+      send.type = 'button';
+      send.id = primary.id;
+      send.className = primary.className;
+      send.dataset.track = 'send-to-computer';
+      send.innerHTML = '<span class="btn-label">Send it to my computer</span><span class="btn-sub">Mac or Windows · free</span>';
+      primary.replaceWith(send);
+      alt.textContent = 'Remry runs on your computer. Send yourself the link, or follow along and install it later.';
+      alt.setAttribute('aria-live', 'polite');
+      send.addEventListener('click', () => sendLink(send, alt));
+    } else if (kind === 'other') {
+      // Linux can't run it: send them to the section with both installers.
       primary.href = '#get-started';
       primary.dataset.platform = '';
       label.textContent = 'Get it for Mac or Windows';
       sub.textContent = 'Free';
-      alt.textContent = kind === 'mobile'
-        ? 'Remry runs on your computer. On your phone? Follow along and install it later.'
-        : 'Remry runs on Apple silicon Macs and Windows (x64).';
+      alt.textContent = 'Remry runs on Apple silicon Macs and Windows (x64).';
     }
   }
 
@@ -63,7 +93,7 @@
 
   // Analytics events: anything with data-track. `remryTrack` is defined in analytics.js.
   document.addEventListener('click', (e) => {
-    const el = e.target instanceof Element && e.target.closest('a[data-track]');
+    const el = e.target instanceof Element && e.target.closest('a[data-track], button[data-track]');
     if (el && window.remryTrack) window.remryTrack(el.dataset.track, el.dataset.platform ? { platform: el.dataset.platform } : {});
   });
   document.addEventListener('submit', (e) => {

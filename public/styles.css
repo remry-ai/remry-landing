@@ -131,7 +131,7 @@ code { font-family: var(--mono); font-size: 0.88em; overflow-wrap: anywhere; }
 }
 .hero-grid { display: grid; gap: 32px; align-items: center; }
 @media (min-width: 900px) { .hero-grid { grid-template-columns: 1.25fr 1fr; gap: 48px; } }
-.hero h1 { font-size: clamp(2.4rem, 1.4rem + 4.4vw, 4.25rem); letter-spacing: -0.035em; margin-bottom: 0.4em; }
+.hero h1 { font-size: clamp(2.4rem, 1.4rem + 4.4vw, 4.25rem); letter-spacing: -0.035em; margin-bottom: 0.4em; text-wrap: balance; }
 .lede { font-size: clamp(1.1rem, 1rem + 0.5vw, 1.35rem); color: var(--night-muted); max-width: 36em; }
 .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin: 28px 0 14px; }
 .hero .btn-primary { background: var(--night-text); color: var(--night); }
@@ -379,3 +379,8 @@ code { font-family: var(--mono); font-size: 0.88em; overflow-wrap: anywhere; }
   /* Keep the buttons off the "You → Claude" bubble at the bottom. */
   .demo-controls { top: 52px; bottom: auto; right: 10px; }
 }
+
+/* Just below the hero: answers "doesn't Claude already have memory?" before anything else. */
+.answer { padding: 28px 0; border-bottom: 1px solid var(--border); }
+.answer p { margin: 0; font-size: 1.1rem; line-height: 1.5; color: var(--muted); }
+.answer strong { color: var(--text); }
