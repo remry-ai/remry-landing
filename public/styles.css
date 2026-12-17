@@ -171,13 +171,12 @@ code { font-family: var(--mono); font-size: 0.88em; overflow-wrap: anywhere; }
 .section.alt { background: var(--bg-alt); }
 .section.dark { background: var(--night); color: var(--night-text); }
 
-/* How it works: four points, each with a screenshot; 2x2 on phones */
+/* How it works: four points, each with a screenshot; a swipeable row on phones */
 .points {
   list-style: none; padding: 0; margin: 40px 0 0;
-  display: grid; gap: 32px 16px; counter-reset: point;
+  display: grid; gap: 40px 28px; counter-reset: point;
+  grid-template-columns: repeat(4, 1fr);
 }
-.points { grid-template-columns: 1fr 1fr; }
-@media (min-width: 900px) { .points { grid-template-columns: repeat(4, 1fr); gap: 40px 28px; } }
 .points li { counter-increment: point; display: flex; flex-direction: column; }
 .points li::before {
   content: counter(point);
@@ -189,10 +188,21 @@ code { font-family: var(--mono); font-size: 0.88em; overflow-wrap: anywhere; }
 .points p { color: var(--muted); margin: 0 0 16px; }
 .points img { width: 100%; border-radius: 10px; border: 1px solid var(--border); }
 @media (max-width: 899px) {
-  /* Two narrow columns: smaller text, and the phone crops cut to one shape so each row lines up. */
-  .points h3 { font-size: 1.05rem; }
-  .points p { font-size: 0.95rem; }
-  .points img { aspect-ratio: 3 / 4; object-fit: cover; object-position: top; }
+  /* One card at a time, with the edge of the next showing so it reads as swipeable.
+     The row runs to the screen edges; the padding keeps the first card in line with the heading. */
+  .points {
+    display: flex; gap: 16px; overflow-x: auto; position: relative;
+    scroll-snap-type: x mandatory; scroll-padding-inline: 16px; overscroll-behavior-x: contain;
+    margin-inline: -16px; padding: 0 16px 4px; scrollbar-width: none;
+  }
+  .points::-webkit-scrollbar { display: none; }
+  .points li { flex: 0 0 min(78%, 340px); scroll-snap-align: start; }
+  /* Screenshot on top, cut to one shape, so the cards line up whatever the text length. */
+  .points .zoom { order: -1; margin: 0 0 16px; }
+  .points img { aspect-ratio: 4 / 5; object-fit: cover; object-position: top; }
+}
+@media (min-width: 640px) and (max-width: 899px) {
+  .points { margin-inline: -24px; padding-inline: 24px; scroll-padding-inline: 24px; }
 }
 .pro-tag { font-size: .7rem; font-weight: 600; letter-spacing: .04em; vertical-align: 3px; margin-left: 4px;
   padding: 2px 7px; border-radius: 999px; border: 1px solid var(--border); color: var(--muted); }
