@@ -31,7 +31,7 @@
   <link rel="icon" href="/icons/icon-small.svg?v=dd78de96" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preload" href="/images/demo-poster.webp?v=1d018859" as="image" type="image/webp">
-  <link rel="stylesheet" href="/styles.css?v=9aa2c517">
+  <link rel="stylesheet" href="/styles.css?v=6406f84a">
 
   <script src="/main.js?v=4e28d2a8" defer></script>
   <!-- Privacy-friendly analytics by Plausible. Its setup is in /analytics.js (the CSP allows no inline scripts). -->
@@ -118,7 +118,7 @@
       </div>
     </section>
 
-    <!-- How it works: what it does, three points with a screenshot each -->
+    <!-- How it works: three points with a screenshot each, then sync docs, wide -->
     <section class="section" id="how" aria-labelledby="how-title">
       <div class="wrap">
         <h2 id="how-title">How it works</h2>
@@ -154,6 +154,19 @@
               <source type="image/webp" srcset="/images/goal-800.webp?v=16d7a940 800w, /images/goal-1600.webp?v=4fb815cb 1600w" sizes="(min-width: 960px) 360px, 92vw">
               <img src="/images/goal-1600.png?v=a956508c" width="1600" height="1000" loading="lazy" decoding="async"
                    alt="The goal page: a progress bar, a line chart of check-ins against the target, and the check-in history.">
+            </picture></a>
+          </li>
+          <li class="point-wide">
+            <div class="point-text">
+              <h3>Briefs that keep up <span class="pro-tag">Pro</span></h3>
+              <p>Point a project or wiki page at its sources, such as a PRD, a Linear project and a pricing sheet, and tell Claude what to take from each. Claude writes one brief, notes where each point came from, and flags where the sources disagree. When they change, ask Claude to sync and it refreshes the brief.</p>
+            </div>
+            <a class="zoom" href="/images/sync-brief-1600.png?v=25b789e6"><span class="sr-only">Open full size: </span>
+            <picture>
+              <source media="(max-width: 640px)" type="image/webp" srcset="/images/sync-brief-m.webp?v=f4bb500e" width="780" height="1400">
+              <source type="image/webp" srcset="/images/sync-brief-800.webp?v=3e9192c8 800w, /images/sync-brief-1600.webp?v=a0cd7d0a 1600w" sizes="(min-width: 900px) 680px, 92vw">
+              <img src="/images/sync-brief-1600.png?v=25b789e6" width="1600" height="1000" loading="lazy" decoding="async"
+                   alt="A sync doc on the New checkout project: its prompt, three synced sources (a Notion PRD, a Linear project and a pricing sheet) and the brief ending in a list of discrepancies.">
             </picture></a>
           </li>
         </ol>

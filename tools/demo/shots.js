@@ -29,14 +29,9 @@ const SHOTS = [
   { name: 'org-map', path: '/app/orgmap', both: expandPriya, phone: scrollTo('.level', 'start'), h: 620 },
   { name: 'person', path: `/app/people/${ids['Dana Park']}`, phone: openPanel, h: 560 },
   { name: 'goal', path: `/app/goals/${ids['Cut p95 latency to 200ms']}`, h: 780 },
-  { name: 'doc-charts', path: `/app/groups/${ids.Platform}?doc=${ids['Q3 review']}`, phone: scrollTo('canvas', 'center'), h: 700 },
-  { name: 'home', path: '/app', h: 700 },
-  { name: 'wiki-page', path: `/app/wiki/${ids.Datadog}`, h: 640 },
   // The Sync section (prompt and sources) at the top, then the brief, on desktop.
   { name: 'sync-brief', path: `/app/projects/${ids['New checkout']}?doc=${ids['New checkout brief']}`,
     desktop: scrollToBanner, h: 700 },
-  { name: 'sheet', path: `/app/wiki/${ids.Software}`, h: 470 },
-  { name: 'drawing', path: `/app/wiki/${ids['Checkout architecture']}`, h: 560 },
 ];
 
 (async () => {
