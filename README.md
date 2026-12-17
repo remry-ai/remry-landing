@@ -36,10 +36,9 @@ page, with the address filled in. The hero's "Follow along" button links to that
 
 ## Blog
 
-"From the blog" (`#blog`) features one post in the dark card and lists three more beside it,
-newest first. The titles and subtitles are the posts' own, from Substack. It's text only: the CSP
-allows no outside images, so add a post's cover to `public/images` if you want one. Clicks are sent
-as `blog-featured`, `blog-post` and `blog-all`.
+"From the blog" (`#blog`) lists four posts, the featured one first, then newest first. The titles
+and subtitles are the posts' own, from Substack. It's text only: the CSP allows no outside images.
+Clicks are sent as `blog-featured`, `blog-post` and `blog-all`.
 
 ## Run it locally
 
