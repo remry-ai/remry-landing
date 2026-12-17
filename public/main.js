@@ -126,3 +126,42 @@
     else window.addEventListener('load', later);
   }
 })();
+
+// "How it works" swipes sideways on phones (styles.css): dots under it show which step is
+// in view, and tapping one scrolls to it. Hidden on wider screens, where all four show.
+(() => {
+  const list = document.querySelector('.points');
+  if (!list) return;
+  const cards = [...list.children];
+  const dots = document.createElement('div');
+  dots.className = 'points-dots';
+  const buttons = cards.map((card, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.setAttribute('aria-label', `Step ${i + 1}: ${card.querySelector('h3').firstChild.textContent.trim()}`);
+    b.addEventListener('click', () => {
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      list.scrollTo({ left: card.offsetLeft - list.firstElementChild.offsetLeft, behavior: reduce ? 'auto' : 'smooth' });
+    });
+    dots.append(b);
+    return b;
+  });
+  list.after(dots);
+
+  // The card whose left edge is nearest the row's; the last one once the row is scrolled to its end.
+  const update = () => {
+    const atEnd = list.scrollLeft + list.clientWidth >= list.scrollWidth - 2;
+    const start = list.scrollLeft + list.firstElementChild.offsetLeft;
+    let current = 0;
+    cards.forEach((c, i) => { if (Math.abs(c.offsetLeft - start) < Math.abs(cards[current].offsetLeft - start)) current = i; });
+    if (atEnd) current = cards.length - 1;
+    buttons.forEach((b, i) => b.setAttribute('aria-current', String(i === current)));
+  };
+  let queued = false;
+  list.addEventListener('scroll', () => {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(() => { queued = false; update(); });
+  }, { passive: true });
+  update();
+})();
