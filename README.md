@@ -36,9 +36,8 @@ page, with the address filled in. The hero's "Follow along" button links to that
 
 ## Blog
 
-"From the blog" (`#blog`) lists four posts, the featured one first, then newest first. The titles
-and subtitles are the posts' own, from Substack. It's text only: the CSP allows no outside images.
-Clicks are sent as `blog-featured`, `blog-post` and `blog-all`.
+The page links to the blog from the top bar and the footer, sent as `blog-nav` and `blog-all`.
+"Why I built it" is the answer to "Who makes it?" in the FAQ.
 
 ## Run it locally
 

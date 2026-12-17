@@ -170,53 +170,23 @@ code { font-family: var(--mono); font-size: 0.88em; overflow-wrap: anywhere; }
 @media (max-width: 640px) { .section { padding: 56px 0; } }
 .section.alt { background: var(--bg-alt); }
 .section.dark { background: var(--night); color: var(--night-text); }
-.section-lede { color: var(--muted); font-size: 1.15rem; max-width: 40em; margin-bottom: 40px; }
-.section.dark .section-lede { color: var(--night-muted); }
 
-.problem .big { font-size: clamp(1.2rem, 1.05rem + 0.7vw, 1.5rem); line-height: 1.5; }
-.muted { color: var(--muted); }
-
-/* How it works */
-.beats {
+/* How it works: three points, each with a screenshot */
+.points {
   list-style: none; padding: 0; margin: 40px 0 0;
-  display: grid; gap: 20px;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  counter-reset: beat;
+  display: grid; gap: 40px 28px; counter-reset: point;
 }
-.beats li { counter-increment: beat; }
-.beats li::before {
-  content: counter(beat);
+@media (min-width: 900px) { .points { grid-template-columns: repeat(3, 1fr); } }
+.points li { counter-increment: point; display: flex; flex-direction: column; }
+.points li::before {
+  content: counter(point);
   display: inline-grid; place-items: center;
   width: 30px; height: 30px; border-radius: 50%;
   background: var(--accent); color: var(--accent-text);
   font-weight: 700; font-size: 0.9rem; margin-bottom: 14px;
 }
-.beats p { color: var(--muted); margin: 0; }
-
-/* Use cases */
-.cases { display: grid; gap: 24px; margin-top: 40px; }
-@media (min-width: 960px) { .cases { grid-template-columns: repeat(3, 1fr); } }
-.case {
-  display: flex; flex-direction: column;
-  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
-  padding: 20px;
-}
-.case blockquote {
-  margin: 0 0 14px; padding: 14px 16px;
-  background: var(--bg-alt); border-radius: 10px;
-  font-size: 1.02rem;
-}
-.you { font-weight: 700; margin-right: 4px; }
-.case p { color: var(--muted); }
-.case picture { margin-top: auto; }
-.case img { border-radius: 8px; border: 1px solid var(--border); width: 100%; }
-
-/* Comparison */
-.compare { margin: 32px 0 0; }
-.compare > div { padding: 22px 0; border-top: 1px solid var(--border); }
-.compare > div:last-child { border-bottom: 1px solid var(--border); }
-.compare dt { font-weight: 700; font-size: 1.15rem; margin-bottom: 6px; }
-.compare dd { margin: 0; color: var(--muted); }
+.points p { color: var(--muted); margin: 0 0 16px; }
+.points img { width: 100%; border-radius: 10px; border: 1px solid var(--border); }
 
 /* Privacy */
 .trust {
@@ -227,6 +197,8 @@ code { font-family: var(--mono); font-size: 0.88em; overflow-wrap: anywhere; }
 .trust li { border-top: 1px solid var(--night-border); padding-top: 16px; }
 .trust h3 { font-size: 1.05rem; }
 .trust p { color: var(--night-muted); margin: 0; font-size: 0.97rem; }
+.trust-more { color: var(--night-muted); margin: 28px 0 0; font-size: 0.97rem; }
+.trust-more a { color: var(--night-text); }
 
 /* Pricing */
 .plans { display: grid; gap: 24px; align-items: start; }
@@ -237,10 +209,6 @@ code { font-family: var(--mono); font-size: 0.88em; overflow-wrap: anywhere; }
 }
 .plan-pro { border: 2px solid var(--accent); box-shadow: var(--shadow); }
 .plan h3 { display: flex; align-items: center; gap: 10px; font-size: 1.4rem; }
-.tag {
-  font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
-  background: var(--accent); color: var(--accent-text); padding: 4px 8px; border-radius: 999px;
-}
 .price { margin: 4px 0 8px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 8px; }
 .amount { font-size: 2.6rem; font-weight: 800; letter-spacing: -0.03em; }
 .per { color: var(--muted); }
@@ -257,12 +225,6 @@ code { font-family: var(--mono); font-size: 0.88em; overflow-wrap: anywhere; }
 .plan .btn { align-self: flex-start; }
 .fine { font-size: 0.88rem; color: var(--muted); margin: 16px 0 0; }
 
-/* Get started */
-.steps { list-style: none; padding: 0; margin: 32px 0 0; display: grid; gap: 20px; counter-reset: step; }
-@media (min-width: 900px) { .steps { grid-template-columns: repeat(3, 1fr); } }
-.steps li { counter-increment: step; border-top: 1px solid var(--border); padding-top: 16px; }
-.steps h3::before { content: counter(step) ". "; color: var(--muted); }
-.steps p { color: var(--muted); }
 .dl-buttons { display: flex; flex-wrap: wrap; gap: 10px; }
 
 /* FAQ */
@@ -280,21 +242,6 @@ code { font-family: var(--mono); font-size: 0.88em; overflow-wrap: anywhere; }
 }
 .faq details[open] summary::after { content: "–"; }
 .faq details p { color: var(--muted); padding-bottom: 8px; }
-
-/* Blog: a plain list of posts, newest first after the featured one. */
-.post {
-  display: flex; flex-direction: column;
-  padding: 16px 0; color: inherit; text-decoration: none;
-}
-.post h3 { margin-bottom: 6px; }
-.post p { color: var(--muted); margin: 0; }
-.post:hover h3 { text-decoration: underline; text-underline-offset: 3px; }
-.post .post-meta { font-size: 0.85rem; margin-bottom: 8px; }
-.post-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0 32px; }
-@media (min-width: 900px) { .post-list { grid-template-columns: 1fr 1fr; } }
-.post-list li { border-top: 1px solid var(--border); }
-.posts-all { margin: 24px 0 0; }
-.posts-all a { color: var(--text); font-weight: 600; }
 
 /* Footer */
 .footer { background: var(--night); color: var(--night-text); padding: 64px 0 40px; }
@@ -322,22 +269,10 @@ code { font-family: var(--mono); font-size: 0.88em; overflow-wrap: anywhere; }
 
 #subscribe { scroll-margin-top: 80px; }
 
-/* The app */
-.features {
-  list-style: none; padding: 0; margin: 0;
-  display: grid; gap: 28px 32px;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-}
-.features h3 { font-size: 1.05rem; margin-bottom: 4px; }
-.features p { color: var(--muted); margin: 0; }
-.pro-tag { font-size: .7rem; font-weight: 600; letter-spacing: .04em; vertical-align: 2px; margin-left: 4px;
-  padding: 2px 7px; border-radius: 999px; border: 1px solid var(--border); color: var(--muted); }
-
 .hero-note { color: var(--night-text); font-weight: 600; margin: 0 0 4px; }
 
 /* Screenshots open full size when tapped */
 .zoom { display: block; margin-top: auto; cursor: zoom-in; }
-.case picture { margin-top: 0; }
 
 /* Phones: cropped screenshots and demo, shown edge to edge */
 @media (max-width: 640px) {
@@ -345,10 +280,6 @@ code { font-family: var(--mono); font-size: 0.88em; overflow-wrap: anywhere; }
   .demo .window { margin: 0 -16px; border-radius: 0; border-left: 0; border-right: 0; }
   .demo .window-bar { display: none; }
   .window video, .window img { aspect-ratio: 390 / 660; }
-
-  .case { padding: 20px; }
-  .case .zoom { margin: 4px -20px -20px; }
-  .case img { border-radius: 0 0 var(--radius) var(--radius); border-width: 1px 0 0; }
 }
 @media (max-width: 640px) {
   /* Keep the buttons off the "You → Claude" bubble at the bottom. */

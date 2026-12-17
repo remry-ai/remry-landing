@@ -31,7 +31,7 @@
   <link rel="icon" href="/icons/icon-small.svg?v=dd78de96" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preload" href="/images/demo-poster.webp?v=1d018859" as="image" type="image/webp">
-  <link rel="stylesheet" href="/styles.css?v=e7ff7538">
+  <link rel="stylesheet" href="/styles.css?v=9aa2c517">
 
   <script src="/main.js?v=4e28d2a8" defer></script>
   <!-- Privacy-friendly analytics by Plausible. Its setup is in /analytics.js (the CSP allows no inline scripts). -->
@@ -50,10 +50,9 @@
       <nav aria-label="Sections">
         <ul>
           <li><a href="#how">How it works</a></li>
-          <li><a href="#app">The app</a></li>
           <li><a href="#pricing">Pricing</a></li>
           <li><a href="#faq">FAQ</a></li>
-          <li><a href="#blog">Blog</a></li>
+          <li><a href="https://blog.jweatherby.dev" data-track="blog-nav">Blog</a></li>
         </ul>
       </nav>
       <a class="btn btn-small btn-primary" href="#get-started" data-track="download-nav">Download</a>
@@ -119,44 +118,14 @@
       </div>
     </section>
 
-    <!-- Problem -->
-    <section class="section problem" aria-labelledby="problem-title">
-      <div class="wrap narrow">
-        <h2 id="problem-title">Why I built it</h2>
-        <p class="big">I took on four new teams and was drowning in information. Who owned what, why we’d picked that vendor. <span class="muted">None of the tools I tried worked for me, so I built one.</span></p>
-      </div>
-    </section>
-
-    <!-- How it works -->
+    <!-- How it works: what it does, three points with a screenshot each -->
     <section class="section" id="how" aria-labelledby="how-title">
       <div class="wrap">
         <h2 id="how-title">How it works</h2>
-        <ol class="beats">
+        <ol class="points">
           <li>
             <h3>Just tell Claude</h3>
             <p>Say “Dana moved from Platform to Payments” and Claude updates her page. No more forms to fill out.</p>
-          </li>
-          <li>
-            <h3>Find it months later</h3>
-            <p>Ask “what do I know about Dana?” and you get your own notes back, in your own words.</p>
-          </li>
-          <li>
-            <h3>Everything’s linked</h3>
-            <p>People have managers, projects have owners and goals have check-ins, so Claude can work out what depends on the payments API.</p>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- Use cases -->
-    <section class="section alt" aria-labelledby="uses-title">
-      <div class="wrap">
-        <h2 id="uses-title">What using it looks like</h2>
-        <div class="cases">
-          <article class="case">
-            <h3>An org change</h3>
-            <blockquote><span class="you">You:</span> Dana Park joined as a senior engineer, on Platform, reporting to Priya.</blockquote>
-            <p>Claude adds Dana, sets her lead and team. For a reorg, edit the org chart by hand.</p>
             <a class="zoom" href="/images/org-map-1600.png?v=02b73c88"><span class="sr-only">Open full size: </span>
             <picture>
               <source media="(max-width: 640px)" type="image/webp" srcset="/images/org-map-m.webp?v=2fa7bd27" width="780" height="1240">
@@ -164,12 +133,10 @@
               <img src="/images/org-map-1600.png?v=02b73c88" width="1600" height="1000" loading="lazy" decoding="async"
                    alt="The org chart: Alice Johnson’s reports, with Dana Park and Tom Reid under Priya Shah.">
             </picture></a>
-          </article>
-
-          <article class="case">
-            <h3>After a 1:1</h3>
-            <blockquote><span class="you">You:</span> Note that Dana wants to lead the migration. She’d change the on-call rotation first. Remind me to book a 1:1.</blockquote>
-            <p>You’ll see both beside Dana’s page: your note with its date, and the todo above it.</p>
+          </li>
+          <li>
+            <h3>Find it months later</h3>
+            <p>Ask “what do I know about Dana?” and you get your own notes back, in your own words.</p>
             <a class="zoom" href="/images/person-1600.png?v=3325f256"><span class="sr-only">Open full size: </span>
             <picture>
               <source media="(max-width: 640px)" type="image/webp" srcset="/images/person-m.webp?v=a03440af" width="780" height="1120">
@@ -177,82 +144,19 @@
               <img src="/images/person-1600.png?v=3325f256" width="1600" height="1000" loading="lazy" decoding="async"
                    alt="Dana’s page: her title, lead and groups, with the todo “Book 1:1 with Dana” and a dated note in the right panel.">
             </picture></a>
-          </article>
-
-
-          <article class="case">
-            <h3>A brief from several sources <span class="pro-tag">Pro</span></h3>
-            <blockquote><span class="you">You:</span> Make a Checkout brief from the PRD, the Linear project and the pricing sheet. Flag where they disagree.</blockquote>
-            <p>Claude reads each source, notes where each point came from, and lists where they disagree. The brief keeps its sources and prompt, so Claude can refresh it later, and each source shows when it was last read. Sync docs are part of Remry Pro, and <strong>Sync now</strong> refreshes one from the app.</p>
-            <a class="zoom" href="/images/sync-brief-1600.png?v=25b789e6"><span class="sr-only">Open full size: </span>
+          </li>
+          <li>
+            <h3>Everything’s linked</h3>
+            <p>People have managers, projects have owners and goals have check-ins, so Claude can work out what depends on the payments API.</p>
+            <a class="zoom" href="/images/goal-1600.png?v=a956508c"><span class="sr-only">Open full size: </span>
             <picture>
-              <source media="(max-width: 640px)" type="image/webp" srcset="/images/sync-brief-m.webp?v=f4bb500e" width="780" height="1400">
-              <source type="image/webp" srcset="/images/sync-brief-800.webp?v=3e9192c8 800w, /images/sync-brief-1600.webp?v=a0cd7d0a 1600w" sizes="(min-width: 960px) 360px, 92vw">
-              <img src="/images/sync-brief-1600.png?v=25b789e6" width="1600" height="1000" loading="lazy" decoding="async"
-                   alt="A sync doc on the New checkout project: its prompt, three synced sources (a Notion PRD, a Linear project and a pricing sheet), Sync now, and the brief ending in a list of discrepancies.">
+              <source media="(max-width: 640px)" type="image/webp" srcset="/images/goal-m.webp?v=dfd8c1be" width="780" height="1560">
+              <source type="image/webp" srcset="/images/goal-800.webp?v=16d7a940 800w, /images/goal-1600.webp?v=4fb815cb 1600w" sizes="(min-width: 960px) 360px, 92vw">
+              <img src="/images/goal-1600.png?v=a956508c" width="1600" height="1000" loading="lazy" decoding="async"
+                   alt="The goal page: a progress bar, a line chart of check-ins against the target, and the check-in history.">
             </picture></a>
-          </article>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- The app -->
-    <section class="section" id="app" aria-labelledby="app-title">
-      <div class="wrap">
-        <h2 id="app-title">The app comes set up</h2>
-        <p class="section-lede">In Notion or Obsidian you start on a blank page and build the templates, databases and plugins yourself. Remry has people, teams, projects, goals and docs built in, already linked.</p>
-        <ul class="features">
-          <li>
-            <h3>Home</h3>
-            <p>Open todos, recent changes, and a graph of everything linked to one thing.</p>
           </li>
-          <li>
-            <h3>Org</h3>
-            <p>The org chart, or each owner’s projects and goals.</p>
-          </li>
-          <li>
-            <h3>Projects timeline</h3>
-            <p>Every project on one timeline, late stretches in red. Peek at one without leaving the list.</p>
-          </li>
-          <li>
-            <h3>A page for everything</h3>
-            <p>Each person, project, goal and page gets one: docs in the middle, todos and notes on the right, finished todos under Done.</p>
-          </li>
-          <li>
-            <h3>Spreadsheets and drawings</h3>
-            <p>Any wiki page or doc can be a spreadsheet, with formulas and currency formats, or an Excalidraw drawing Claude lays out.</p>
-          </li>
-          <li>
-            <h3>Find anything</h3>
-            <p>Press ⌘K and type a name, or <code>/search</code> to search all the text.</p>
-          </li>
-          <li>
-            <h3>Ask Claude in the app <span class="pro-tag">Pro</span></h3>
-            <p>Chat about the page you’re on, or <code>/ask</code> the whole notebook and get answers with links.</p>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- Comparison -->
-    <section class="section alt" aria-labelledby="diff-title">
-      <div class="wrap narrow">
-        <h2 id="diff-title">How is this different from…</h2>
-        <dl class="compare">
-          <div>
-            <dt>…a memory server, like Basic Memory?</dt>
-            <dd>Those give Claude a general-purpose store of linked notes. Remry comes with org charts, project status and goal check-ins built in, so it can answer “which goals are behind pace?” from the data.</dd>
-          </div>
-          <div>
-            <dt>…Obsidian, Notion or Apple Notes with an assistant connected?</dt>
-            <dd>Claude can file things there too, but you design the structure first and keep it tidy. In Remry the structure is built in.</dd>
-          </div>
-          <div>
-            <dt>…Linear, Notion or Lattice?</dt>
-            <dd>Those hold the team’s shared version. Remry holds yours, privately, and links back to them.</dd>
-          </div>
-        </dl>
+        </ol>
       </div>
     </section>
 
@@ -273,19 +177,8 @@
             <h3>No AI keys</h3>
             <p>Claude works on it from outside, and the AI features in the app run your own assistant. Whatever your assistant reads goes to its provider.</p>
           </li>
-          <li>
-            <h3>What goes over the network</h3>
-            <p>No analytics, and nothing sent about you. The desktop app checks GitHub for updates, which you can turn off. A note that links to an image on the web loads that image. The rest happen only when you ask, such as sharing a drawing or using the AI features. <a href="https://github.com/remry-ai/remry/blob/main/docs/security.md#outbound-network">The full list</a></p>
-          </li>
-          <li>
-            <h3>Offline license key</h3>
-            <p>Checked on your computer. No license server.</p>
-          </li>
-          <li>
-            <h3>30-day refunds</h3>
-            <p>Ask within 30 days of buying.</p>
-          </li>
         </ul>
+        <p class="trust-more">No analytics, and nothing sent about you. <a href="https://github.com/remry-ai/remry/blob/main/docs/security.md#outbound-network">Everything Remry sends over the network</a></p>
       </div>
     </section>
 
@@ -294,7 +187,7 @@
       <div class="wrap">
         <h2 id="pricing-title">Pricing</h2>
         <div class="plans">
-          <article class="plan">
+          <article class="plan" id="get-started">
             <h3>Free</h3>
             <p class="price"><span class="amount">$0</span></p>
             <ul class="checks">
@@ -307,7 +200,11 @@
               <li>PDF export of docs and wiki pages</li>
               <li>Hourly local backups</li>
             </ul>
-            <a class="btn btn-ghost" href="#get-started" data-track="download-pricing">Download</a>
+            <div class="dl-buttons">
+              <a class="btn btn-primary" href="https://github.com/remry-ai/remry/releases/latest/download/Remry-macos-arm64.dmg" data-track="download-mac" data-platform="mac">Mac (Apple silicon)</a>
+              <a class="btn btn-ghost" href="https://github.com/remry-ai/remry/releases/latest/download/Remry-windows-x64-setup.exe" data-track="download-windows" data-platform="windows">Windows</a>
+            </div>
+            <p class="fine">Then connect Claude: on a Mac, add the Remry plugin in Cowork’s <strong>Customize</strong> panel. On Windows, use the app’s <strong>Connect</strong> menu, which works on a Mac too. <a href="https://github.com/remry-ai/remry/blob/main/docs/INSTALL.md#2-connect-claude">Guide</a></p>
           </article>
 
           <article class="plan plan-pro">
@@ -325,33 +222,9 @@
               <li><strong>Other devices:</strong> open Remry on your phone or another computer</li>
             </ul>
             <a class="btn btn-primary" href="https://buy.stripe.com/bJefZg54rbNLa0H1sb0Jq01" data-track="buy-pro">Buy Remry Pro</a>
-            <p class="fine">Checkout by Stripe. Your key is shown after you pay and emailed to you.</p>
+            <p class="fine">Checkout by Stripe. Your key is shown after you pay and emailed to you, and it’s checked on your computer, with no license server. Refunds within 30 days of buying.</p>
           </article>
         </div>
-      </div>
-    </section>
-
-    <!-- Get started -->
-    <section class="section alt" id="get-started" aria-labelledby="start-title">
-      <div class="wrap">
-        <h2 id="start-title">Get started</h2>
-        <ol class="steps">
-          <li>
-            <h3>Download the app</h3>
-            <div class="dl-buttons">
-              <a class="btn btn-primary" href="https://github.com/remry-ai/remry/releases/latest/download/Remry-macos-arm64.dmg" data-track="download-mac" data-platform="mac">Mac (Apple silicon)</a>
-              <a class="btn btn-ghost" href="https://github.com/remry-ai/remry/releases/latest/download/Remry-windows-x64-setup.exe" data-track="download-windows" data-platform="windows">Windows</a>
-            </div>
-          </li>
-          <li>
-            <h3>Connect Claude</h3>
-            <p>On a Mac, add the Remry plugin in Cowork’s <strong>Customize</strong> panel. On Windows, use the app’s <strong>Connect</strong> menu, which works on a Mac too. <a href="https://github.com/remry-ai/remry/blob/main/docs/INSTALL.md#2-connect-claude">Guide</a></p>
-          </li>
-          <li>
-            <h3>Tell Claude about your team</h3>
-            <p>Then open Remry and look.</p>
-          </li>
-        </ol>
       </div>
     </section>
 
@@ -360,6 +233,18 @@
       <div class="wrap narrow">
         <h2 id="faq-title">Questions</h2>
         <div class="faq">
+          <details>
+            <summary>How is this different from a memory server, like Basic Memory?</summary>
+            <p>Those give Claude a general-purpose store of linked notes. Remry comes with org charts, project status and goal check-ins built in, so it can answer “which goals are behind pace?” from the data.</p>
+          </details>
+          <details>
+            <summary>How is this different from Obsidian, Notion or Apple Notes with an assistant connected?</summary>
+            <p>Claude can file things there too, but you design the structure first and keep it tidy. In Remry the structure is built in.</p>
+          </details>
+          <details>
+            <summary>How is this different from Linear, Notion or Lattice?</summary>
+            <p>Those hold the team’s shared version. Remry holds yours, privately, and links back to them.</p>
+          </details>
           <details>
             <summary>Which assistants does it work with?</summary>
             <p>Remry is built for Claude first: Claude desktop (Chat and Cowork) and Claude&nbsp;Code. The ChatGPT desktop app, Codex CLI and IBM Bob can connect too, but they don’t get the skill that teaches Claude how the notebook works. Run Cowork sessions on your computer, not in the cloud, so Claude can reach your notebook. The AI features inside the app (Pro) run Claude&nbsp;Code, GitHub Copilot&nbsp;CLI or IBM&nbsp;Bob.</p>
@@ -386,50 +271,12 @@
           </details>
           <details>
             <summary>Who makes it?</summary>
-            <p>Me, <a href="https://jweatherby.dev">Jamie</a>. I manage engineering teams in Toronto, and I run my work and home life out of Remry. The code is public on <a href="https://github.com/remry-ai/remry">GitHub</a>, and it changes often.</p>
+            <p>Me, <a href="https://jweatherby.dev">Jamie</a>. I took on four new teams and was drowning in information. Who owned what, why we’d picked that vendor. None of the tools I tried worked for me, so I built one. I manage engineering teams in Toronto, and I run my work and home life out of Remry. The code is public on <a href="https://github.com/remry-ai/remry">GitHub</a>, and it changes often.</p>
           </details>
         </div>
       </div>
     </section>
 
-    <!-- Blog -->
-    <section class="section alt" id="blog" aria-labelledby="blog-title">
-      <div class="wrap">
-        <h2 id="blog-title">From the blog</h2>
-        <p class="section-lede">How I use Remry, and the ideas behind it.</p>
-        <ul class="post-list">
-            <li>
-              <a class="post" href="https://blog.jweatherby.dev/p/the-principles-remry-applies-from" data-track="blog-featured">
-                  <p class="post-meta"><time datetime="2026-11-04">Nov 4, 2026</time></p>
-                  <h3>Notes that scale</h3>
-                  <p>Five principles from a 300-person Notion workspace, rebuilt for one person and Claude.</p>
-                </a>
-            </li>
-            <li>
-              <a class="post" href="https://blog.jweatherby.dev/p/the-notebook-that-ended-up-holding" data-track="blog-post">
-                <p class="post-meta"><time datetime="2026-11-19">Nov 19, 2026</time></p>
-                <h3>Managing information overload: keeping your local notes up to date</h3>
-                <p>Sync docs: a Claude prompt and linked sources that keep a brief current.</p>
-              </a>
-            </li>
-            <li>
-              <a class="post" href="https://blog.jweatherby.dev/p/i-accidentally-built-the-ultimate" data-track="blog-post">
-                <p class="post-meta"><time datetime="2026-11-13">Nov 13, 2026</time></p>
-                <h3>I accidentally built the ultimate notebook</h3>
-                <p>Unhappy with the options, I ended up with a notebook that changed how I work.</p>
-              </a>
-            </li>
-            <li>
-              <a class="post" href="https://blog.jweatherby.dev/p/why-i-built-remry" data-track="blog-post">
-                <p class="post-meta"><time datetime="2026-10-28">Oct 28, 2026</time></p>
-                <h3>Why I built Remry</h3>
-                <p>A notebook for the classic org structure, filed and organized by Claude.</p>
-              </a>
-            </li>
-        </ul>
-        <p class="posts-all"><a href="https://blog.jweatherby.dev" data-track="blog-all">All posts on jw.dev</a></p>
-      </div>
-    </section>
   </main>
 
   <footer class="footer" aria-labelledby="footer-title">
@@ -446,6 +293,7 @@
       </div>
       <nav class="footer-links" aria-label="Footer">
         <ul>
+          <li><a href="https://blog.jweatherby.dev" data-track="blog-all">Blog</a></li>
           <li><a href="https://github.com/remry-ai/remry">GitHub</a></li>
           <li><a href="https://github.com/remry-ai/remry/releases">All releases</a></li>
           <li><a href="https://github.com/remry-ai/remry/blob/main/docs/security.md">Security</a></li>
