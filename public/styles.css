@@ -171,12 +171,13 @@ code { font-family: var(--mono); font-size: 0.88em; overflow-wrap: anywhere; }
 .section.alt { background: var(--bg-alt); }
 .section.dark { background: var(--night); color: var(--night-text); }
 
-/* How it works: three points, each with a screenshot */
+/* How it works: four points, each with a screenshot; 2x2 on phones */
 .points {
   list-style: none; padding: 0; margin: 40px 0 0;
-  display: grid; gap: 40px 28px; counter-reset: point;
+  display: grid; gap: 32px 16px; counter-reset: point;
 }
-@media (min-width: 900px) { .points { grid-template-columns: repeat(3, 1fr); } }
+.points { grid-template-columns: 1fr 1fr; }
+@media (min-width: 900px) { .points { grid-template-columns: repeat(4, 1fr); gap: 40px 28px; } }
 .points li { counter-increment: point; display: flex; flex-direction: column; }
 .points li::before {
   content: counter(point);
@@ -187,13 +188,11 @@ code { font-family: var(--mono); font-size: 0.88em; overflow-wrap: anywhere; }
 }
 .points p { color: var(--muted); margin: 0 0 16px; }
 .points img { width: 100%; border-radius: 10px; border: 1px solid var(--border); }
-/* Sync docs, the newest idea: across the row, text beside its screenshot. */
-.points .point-wide { grid-column: 1 / -1; }
-@media (min-width: 900px) {
-  .points .point-wide { display: grid; grid-template-columns: 1fr 1.7fr; grid-template-rows: auto 1fr; gap: 0 40px; align-items: start; margin-top: 16px; }
-  .point-wide::before { grid-area: 1 / 1; }
-  .point-wide .point-text { grid-area: 2 / 1; }
-  .point-wide .zoom { grid-area: 1 / 2 / 3 / 3; margin-top: 0; }
+@media (max-width: 899px) {
+  /* Two narrow columns: smaller text, and the phone crops cut to one shape so each row lines up. */
+  .points h3 { font-size: 1.05rem; }
+  .points p { font-size: 0.95rem; }
+  .points img { aspect-ratio: 3 / 4; object-fit: cover; object-position: top; }
 }
 .pro-tag { font-size: .7rem; font-weight: 600; letter-spacing: .04em; vertical-align: 3px; margin-left: 4px;
   padding: 2px 7px; border-radius: 999px; border: 1px solid var(--border); color: var(--muted); }

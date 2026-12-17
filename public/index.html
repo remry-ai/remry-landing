@@ -31,7 +31,7 @@
   <link rel="icon" href="/icons/icon-small.svg?v=dd78de96" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preload" href="/images/demo-poster.webp?v=1d018859" as="image" type="image/webp">
-  <link rel="stylesheet" href="/styles.css?v=6406f84a">
+  <link rel="stylesheet" href="/styles.css?v=6177df19">
 
   <script src="/main.js?v=4e28d2a8" defer></script>
   <!-- Privacy-friendly analytics by Plausible. Its setup is in /analytics.js (the CSP allows no inline scripts). -->
@@ -118,7 +118,7 @@
       </div>
     </section>
 
-    <!-- How it works: three points with a screenshot each, then sync docs, wide -->
+    <!-- How it works: four points with a screenshot each: 4 across, 2x2 on phones -->
     <section class="section" id="how" aria-labelledby="how-title">
       <div class="wrap">
         <h2 id="how-title">How it works</h2>
@@ -129,7 +129,7 @@
             <a class="zoom" href="/images/org-map-1600.png?v=02b73c88"><span class="sr-only">Open full size: </span>
             <picture>
               <source media="(max-width: 640px)" type="image/webp" srcset="/images/org-map-m.webp?v=2fa7bd27" width="780" height="1240">
-              <source type="image/webp" srcset="/images/org-map-800.webp?v=2a18a555 800w, /images/org-map-1600.webp?v=7fda2a0b 1600w" sizes="(min-width: 960px) 360px, 92vw">
+              <source type="image/webp" srcset="/images/org-map-800.webp?v=2a18a555 800w, /images/org-map-1600.webp?v=7fda2a0b 1600w" sizes="(min-width: 900px) 270px, 46vw">
               <img src="/images/org-map-1600.png?v=02b73c88" width="1600" height="1000" loading="lazy" decoding="async"
                    alt="The org chart: Alice Johnson’s reports, with Dana Park and Tom Reid under Priya Shah.">
             </picture></a>
@@ -140,7 +140,7 @@
             <a class="zoom" href="/images/person-1600.png?v=3325f256"><span class="sr-only">Open full size: </span>
             <picture>
               <source media="(max-width: 640px)" type="image/webp" srcset="/images/person-m.webp?v=a03440af" width="780" height="1120">
-              <source type="image/webp" srcset="/images/person-800.webp?v=048780cf 800w, /images/person-1600.webp?v=ae5bcdf8 1600w" sizes="(min-width: 960px) 360px, 92vw">
+              <source type="image/webp" srcset="/images/person-800.webp?v=048780cf 800w, /images/person-1600.webp?v=ae5bcdf8 1600w" sizes="(min-width: 900px) 270px, 46vw">
               <img src="/images/person-1600.png?v=3325f256" width="1600" height="1000" loading="lazy" decoding="async"
                    alt="Dana’s page: her title, lead and groups, with the todo “Book 1:1 with Dana” and a dated note in the right panel.">
             </picture></a>
@@ -151,20 +151,18 @@
             <a class="zoom" href="/images/goal-1600.png?v=a956508c"><span class="sr-only">Open full size: </span>
             <picture>
               <source media="(max-width: 640px)" type="image/webp" srcset="/images/goal-m.webp?v=dfd8c1be" width="780" height="1560">
-              <source type="image/webp" srcset="/images/goal-800.webp?v=16d7a940 800w, /images/goal-1600.webp?v=4fb815cb 1600w" sizes="(min-width: 960px) 360px, 92vw">
+              <source type="image/webp" srcset="/images/goal-800.webp?v=16d7a940 800w, /images/goal-1600.webp?v=4fb815cb 1600w" sizes="(min-width: 900px) 270px, 46vw">
               <img src="/images/goal-1600.png?v=a956508c" width="1600" height="1000" loading="lazy" decoding="async"
                    alt="The goal page: a progress bar, a line chart of check-ins against the target, and the check-in history.">
             </picture></a>
           </li>
-          <li class="point-wide">
-            <div class="point-text">
-              <h3>Briefs that keep up <span class="pro-tag">Pro</span></h3>
-              <p>Point a project or wiki page at its sources, such as a PRD, a Linear project and a pricing sheet, and tell Claude what to take from each. Claude writes one brief, notes where each point came from, and flags where the sources disagree. When they change, ask Claude to sync and it refreshes the brief.</p>
-            </div>
+          <li>
+            <h3>Briefs that keep up <span class="pro-tag">Pro</span></h3>
+            <p>Link a project or wiki page to its PRD, tracker and spreadsheets. Claude writes one brief, flags where they disagree, and refreshes it when they change.</p>
             <a class="zoom" href="/images/sync-brief-1600.png?v=25b789e6"><span class="sr-only">Open full size: </span>
             <picture>
               <source media="(max-width: 640px)" type="image/webp" srcset="/images/sync-brief-m.webp?v=f4bb500e" width="780" height="1400">
-              <source type="image/webp" srcset="/images/sync-brief-800.webp?v=3e9192c8 800w, /images/sync-brief-1600.webp?v=a0cd7d0a 1600w" sizes="(min-width: 900px) 680px, 92vw">
+              <source type="image/webp" srcset="/images/sync-brief-800.webp?v=3e9192c8 800w, /images/sync-brief-1600.webp?v=a0cd7d0a 1600w" sizes="(min-width: 900px) 270px, 46vw">
               <img src="/images/sync-brief-1600.png?v=25b789e6" width="1600" height="1000" loading="lazy" decoding="async"
                    alt="A sync doc on the New checkout project: its prompt, three synced sources (a Notion PRD, a Linear project and a pricing sheet) and the brief ending in a list of discrepancies.">
             </picture></a>
