@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Questions · Remry</title>
+  <meta name="description" content="Questions about Remry: how it differs from other tools, which agents and platforms it works with, where your data lives, and what Pro unlocks.">
+  <link rel="canonical" href="https://remry.ai/faq">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#121519">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Remry">
+  <meta property="og:url" content="https://remry.ai/faq">
+  <meta property="og:title" content="Remry · AI memory you can browse and manage">
+  <meta property="og:description" content="Browsable, structured memory for your AI agent: people, teams, projects, goals and notes, linked together on your own computer.">
+  <meta property="og:image" content="https://remry.ai/images/og.png?v=aeecbe82">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Remry: AI memory you can browse and manage. People walking up and down an isometric building made of stairs.">
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Remry · AI memory you can browse and manage">
+  <meta name="twitter:description" content="Browsable, structured memory for your AI agent: people, teams, projects, goals and notes, linked together on your own computer.">
+  <meta name="twitter:image" content="https://remry.ai/images/og.png?v=aeecbe82">
+  <meta name="twitter:image:alt" content="Remry: AI memory you can browse and manage. People walking up and down an isometric building made of stairs.">
+
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/icons/icon-small.svg?v=dd78de96" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/styles.css?v=d42c84a5">
+
+  <script src="/main.js?v=5e424ea4" defer></script>
+  <!-- Privacy-friendly analytics by Plausible. Its setup is in /analytics.js (the CSP allows no inline scripts). -->
+  <script src="/analytics.js?v=ed475155"></script>
+  <script async src="https://plausible.io/js/pa-B9hl3Fn7Mvdir2z8viiwY.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="/" aria-label="Remry home">
+        <img src="/icons/icon-small.svg?v=dd78de96" alt="" width="28" height="28">
+        <span>remry</span>
+      </a>
+      <nav aria-label="Sections">
+        <ul>
+          <li><a href="/#how">How it works</a></li>
+          <li><a href="/#pricing">Pricing</a></li>
+          <li><a href="/faq" aria-current="page">FAQ</a></li>
+          <li><a href="https://blog.jweatherby.dev" data-track="blog-nav">Blog</a></li>
+        </ul>
+      </nav>
+      <a class="btn btn-small btn-primary" href="/#get-started" data-track="download-nav">Download</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section" aria-labelledby="faq-title">
+      <div class="wrap narrow">
+        <h1 id="faq-title" class="page-title">Questions</h1>
+        <div class="faq">
+          <details open>
+            <summary>How is this different from a memory server, like Basic Memory?</summary>
+            <p>Those give your agent a general-purpose store of linked notes. Remry comes with org charts, project status and goal check-ins built in, so it can answer “which goals are behind pace?” from the data.</p>
+          </details>
+          <details open>
+            <summary>How is this different from Obsidian, Notion or Apple Notes with an agent connected?</summary>
+            <p>Your agent can file things there too, but you design the structure first and keep it tidy. In Remry the structure is built in.</p>
+          </details>
+          <details open>
+            <summary>How is this different from Linear, Notion or Lattice?</summary>
+            <p>Those hold the team’s shared version. Remry holds yours, privately, and links back to them.</p>
+          </details>
+          <details open>
+            <summary>Which agents does it work with?</summary>
+            <p>Remry is built for Claude first: Claude desktop (Chat and Cowork) and Claude&nbsp;Code. The ChatGPT desktop app, Codex CLI and IBM Bob can connect too, but they don’t get the skill that teaches Claude how the notebook works. Run Cowork sessions on your computer, not in the cloud, so Claude can reach your notebook. The AI features inside the app (Pro) run Claude&nbsp;Code, GitHub Copilot&nbsp;CLI or IBM&nbsp;Bob.</p>
+          </details>
+          <details open>
+            <summary>Which platforms does it run on?</summary>
+            <p>Apple silicon Macs and Windows (x64). Both are code-signed: the Mac app is notarized by Apple, and the Windows installer is signed by me, James Weatherby.</p>
+          </details>
+          <details open>
+            <summary>Can I open it on my phone or another computer?</summary>
+            <p>Yes, privately, over <a href="https://tailscale.com">Tailscale</a>. Install it on both devices, then choose <strong>Other devices → Turn on</strong> in Remry (a Pro feature). Your notebook stays on your computer, which needs to be awake, and nothing is opened to the internet.</p>
+          </details>
+          <details open>
+            <summary>What happens if my Pro license lapses?</summary>
+            <p>AI in the app, branding and other devices lock. You can’t start a new sync doc, use Sync now or add a fourth drawing. Your sync docs and drawings stay: your agent can still refresh a sync doc, and drawings stay editable. Nothing else changes, and no data is lost.</p>
+          </details>
+          <details open>
+            <summary>Where is my data?</summary>
+            <p><code>~/Library/Application Support/Remry/</code> on a Mac, <code>%LOCALAPPDATA%\Remry\</code> on Windows. It stays there if you uninstall.</p>
+          </details>
+          <details open>
+            <summary>Can my IT team review it?</summary>
+            <p>Yes. <a href="https://github.com/remry-ai/remry/blob/main/docs/security.md">Security details</a> lists what Remry stores, every request it makes to the internet, what it listens on, and how it’s built and signed, each with the code that does it. <a href="https://github.com/remry-ai/remry/blob/main/SECURITY.md">SECURITY.md</a> says how to report a vulnerability. The update check can be turned off with <code>"checkForUpdates": false</code> in Remry’s <code>settings.json</code>, each release carries <code>SHA256SUMS</code>, and <code>remry uninstall</code> removes what Remry set up, leaving your notebooks.</p>
+          </details>
+        </div>
+        <p class="faq-more"><a href="/">Back to Remry</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" aria-labelledby="footer-title">
+    <div class="wrap footer-grid">
+      <div class="newsletter" id="subscribe">
+        <h2 id="footer-title">Not ready to install?</h2>
+        <p>Follow along by email.</p>
+        <!-- Opens the newsletter's Substack subscribe page with the email filled in. -->
+        <form class="subscribe" action="https://blog.jweatherby.dev/subscribe" method="get" data-track="newsletter-footer">
+          <label class="sr-only" for="email">Email address</label>
+          <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+          <button class="btn btn-primary" type="submit">Subscribe</button>
+        </form>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <ul>
+          <li><a href="https://blog.jweatherby.dev" data-track="blog-all">Blog</a></li>
+          <li><a href="https://github.com/remry-ai/remry">GitHub</a></li>
+          <li><a href="https://github.com/remry-ai/remry/releases">All releases</a></li>
+          <li><a href="https://github.com/remry-ai/remry/blob/main/docs/security.md">Security</a></li>
+          <li><a href="https://jweatherby.dev/contact">Contact</a></li>
+        </ul>
+      </nav>
+      <p class="license">Made in Toronto, Canada. By <a href="https://jweatherby.dev">JW.dev</a> · Licensed <a href="https://github.com/remry-ai/remry/blob/main/LICENSE.md">FSL-1.1-MIT</a></p>
+    </div>
+  </footer>
+</body>
+</html>

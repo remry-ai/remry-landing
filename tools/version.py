@@ -7,7 +7,7 @@ cached. Safe to run again: it replaces the stamp that's there. python3 tools/ver
 import hashlib, os, re
 
 PUBLIC = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "public")
-PAGES = ["main.js", "index.html", "404.html"]  # main.js first: the pages link to it
+PAGES = ["main.js", "index.html", "faq.html", "404.html"]  # main.js first: the pages link to it
 LINK = re.compile(r"(/(?:images|icons)/[\w.-]+|/(?:styles\.css|main\.js|analytics\.js))(?:\?v=[0-9a-f]+)?")
 seen = {}
 

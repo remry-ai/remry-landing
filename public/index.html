@@ -31,7 +31,7 @@
   <link rel="icon" href="/icons/icon-small.svg?v=dd78de96" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preload" href="/images/demo-poster.webp?v=1d018859" as="image" type="image/webp">
-  <link rel="stylesheet" href="/styles.css?v=73a87a9c">
+  <link rel="stylesheet" href="/styles.css?v=d42c84a5">
 
   <script src="/main.js?v=5e424ea4" defer></script>
   <!-- Privacy-friendly analytics by Plausible. Its setup is in /analytics.js (the CSP allows no inline scripts). -->
@@ -246,41 +246,34 @@
         <div class="faq">
           <details>
             <summary>How is this different from a memory server, like Basic Memory?</summary>
-            <p>Those give your agent a general-purpose store of linked notes. Remry comes with org charts, project status and goal check-ins built in, so it can answer “which goals are behind pace?” from the data.</p>
+            <p>Those store free text. Remry has org charts, projects and goals built in, so it can answer “which goals are behind pace?”</p>
           </details>
           <details>
-            <summary>How is this different from Obsidian, Notion or Apple Notes with an assistant connected?</summary>
-            <p>Your agent can file things there too, but you design the structure first and keep it tidy. In Remry the structure is built in.</p>
+            <summary>How is this different from Obsidian, Notion or Apple Notes with an agent connected?</summary>
+            <p>There you design the structure and keep it tidy. In Remry it’s built in.</p>
           </details>
           <details>
             <summary>How is this different from Linear, Notion or Lattice?</summary>
-            <p>Those hold the team’s shared version. Remry holds yours, privately, and links back to them.</p>
+            <p>Those hold the team’s shared version. Remry holds yours, privately.</p>
           </details>
           <details>
-            <summary>Which assistants does it work with?</summary>
-            <p>Remry is built for Claude first: Claude desktop (Chat and Cowork) and Claude&nbsp;Code. The ChatGPT desktop app, Codex CLI and IBM Bob can connect too, but they don’t get the skill that teaches Claude how the notebook works. Run Cowork sessions on your computer, not in the cloud, so Claude can reach your notebook. The AI features inside the app (Pro) run Claude&nbsp;Code, GitHub Copilot&nbsp;CLI or IBM&nbsp;Bob.</p>
+            <summary>Which agents does it work with?</summary>
+            <p>It’s built for Claude desktop, Cowork and Claude&nbsp;Code. The ChatGPT desktop app, Codex CLI and IBM Bob can connect too.</p>
           </details>
           <details>
             <summary>Which platforms does it run on?</summary>
-            <p>Apple silicon Macs and Windows (x64). Both are code-signed: the Mac app is notarized by Apple, and the Windows installer is signed by me, James Weatherby.</p>
+            <p>Apple silicon Macs and Windows (x64), both code-signed.</p>
           </details>
           <details>
             <summary>Can I open it on my phone or another computer?</summary>
-            <p>Yes, privately, over <a href="https://tailscale.com">Tailscale</a>. Install it on both devices, then choose <strong>Other devices → Turn on</strong> in Remry (a Pro feature). Your notebook stays on your computer, which needs to be awake, and nothing is opened to the internet.</p>
-          </details>
-          <details>
-            <summary>What happens if my Pro license lapses?</summary>
-            <p>AI in the app, branding and other devices lock. You can’t start a new sync doc, use Sync now or add a fourth drawing. Your sync docs and drawings stay: your agent can still refresh a sync doc, and drawings stay editable. Nothing else changes, and no data is lost.</p>
-          </details>
-          <details>
-            <summary>Where is my data?</summary>
-            <p><code>~/Library/Application Support/Remry/</code> on a Mac, <code>%LOCALAPPDATA%\Remry\</code> on Windows. It stays there if you uninstall.</p>
+            <p>Yes, privately over <a href="https://tailscale.com">Tailscale</a>, with Pro.</p>
           </details>
           <details>
             <summary>Can my IT team review it?</summary>
-            <p>Yes. <a href="https://github.com/remry-ai/remry/blob/main/docs/security.md">Security details</a> lists what Remry stores, every request it makes to the internet, what it listens on, and how it’s built and signed, each with the code that does it. <a href="https://github.com/remry-ai/remry/blob/main/SECURITY.md">SECURITY.md</a> says how to report a vulnerability. The update check can be turned off with <code>"checkForUpdates": false</code> in Remry’s <code>settings.json</code>, each release carries <code>SHA256SUMS</code>, and <code>remry uninstall</code> removes what Remry set up, leaving your notebooks.</p>
+            <p>Yes: see <a href="https://github.com/remry-ai/remry/blob/main/docs/security.md">Security details</a>.</p>
           </details>
         </div>
+        <p class="faq-more"><a href="/faq" data-track="faq-more">More questions, and the full answers</a></p>
       </div>
     </section>
 

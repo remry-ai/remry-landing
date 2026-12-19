@@ -9,6 +9,7 @@ about compatibility, such as which apps Remry works with.
 ```
 public/
 ├── index.html      the page
+├── faq.html        every question with its full answer (/faq); the page shows a short list and links here
 ├── styles.css      light and dark themes (tokens on :root)
 ├── main.js         picks the visitor's download (phones: send the link), the demo's pause button, the screenshot carousel, analytics events
 ├── analytics.js    sets up Plausible and `remryTrack`, which main.js sends events through
