@@ -46,7 +46,7 @@ const headingText = (h) => {
   if (primary && alt) {
     const label = primary.querySelector('.btn-label');
     const sub = primary.querySelector('.btn-sub');
-    const tail = ' Works with Claude desktop, Cowork and Claude Code.';
+    const tail = ' Works best with Claude desktop, Cowork and Claude Code.';
     if (kind === 'windows') {
       primary.href = WIN;
       primary.dataset.platform = 'windows';
