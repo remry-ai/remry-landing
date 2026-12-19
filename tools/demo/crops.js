@@ -18,11 +18,14 @@ const box = async (p, sel) => p.locator(sel).first().boundingBox();
 const CROPS = [
   { name: 'org-chart', path: '/app/orgmap', before: expandPriya, clip: { x: 452, y: 388, width: 376, height: 228 },
     hl: (p) => box(p, `.node[data-person-id="${ids['Dana Park']}"]`) },
-  { name: 'dana-groups', path: `/app/people/${ids['Dana Park']}`, clip: { x: 20, y: 340, width: 420, height: 98 } },
-  { name: 'dana-todo', path: `/app/people/${ids['Dana Park']}`, clip: { x: 902, y: 54, width: 378, height: 84 } },
-  { name: 'dana-note', path: `/app/people/${ids['Dana Park']}`, clip: { x: 902, y: 160, width: 378, height: 90 } },
+  // Groups sits below "At a glance", so it's found by its heading rather than a fixed position.
+  { name: 'dana-groups', path: `/app/people/${ids['Dana Park']}`,
+    clip: async (p) => { const h = await p.locator('.section-header h4', { hasText: /^Groups/ }).first().boundingBox();
+      return { x: 20, y: Math.round(h.y) - 14, width: 420, height: 98 }; } },
+  { name: 'dana-todo', path: `/app/people/${ids['Dana Park']}`, clip: { x: 912, y: 54, width: 368, height: 84 } },
+  { name: 'dana-note', path: `/app/people/${ids['Dana Park']}`, clip: { x: 912, y: 160, width: 368, height: 90 } },
   { name: 'sr-head', path: `/app/projects/${ids['Search rewrite']}`, clip: { x: 20, y: 78, width: 300, height: 34 } },
-  { name: 'sr-panel', path: `/app/projects/${ids['Search rewrite']}`, clip: { x: 902, y: 54, width: 378, height: 166 } },
+  { name: 'sr-panel', path: `/app/projects/${ids['Search rewrite']}`, clip: { x: 912, y: 54, width: 368, height: 166 } },
   { name: 'timeline', path: '/app/projects', clip: { x: 32, y: 365, width: 836, height: 149 },
     hl: async () => ({ x: 34, y: 466, width: 832, height: 46 }) },
   { name: 'goal-head', path: `/app/goals/${ids['Cut p95 latency to 200ms']}`, clip: { x: 20, y: 80, width: 360, height: 32 } },
@@ -38,7 +41,15 @@ const CROPS = [
   fs.mkdirSync(OUT, { recursive: true });
   const b = await chromium.launch();
   const ctx = await b.newContext({ viewport: { width: 1280, height: 800 }, deviceScaleFactor: 3 }); // 3x, since story.html enlarges some
-  await ctx.addInitScript(() => { try { localStorage.setItem('remry:panel-width', '380'); } catch { /* none */ } });
+  // The panel crops need the right panel open. Remry closes it on a session's first page (src/app.html),
+  // so mark the session as started and the panel as open.
+  await ctx.addInitScript(() => {
+    try {
+      localStorage.setItem('remry:panel-width', '380');
+      localStorage.removeItem('remry:right-open');
+      sessionStorage.setItem('remry:session', '1');
+    } catch { /* none */ }
+  });
   const p = await ctx.newPage();
   const meta = {};
   for (const c of CROPS) {
@@ -46,10 +57,11 @@ const CROPS = [
     await p.waitForTimeout(900);
     if (c.before) await c.before(p);
     await p.evaluate(() => document.activeElement?.blur());
-    await p.screenshot({ path: path.join(OUT, `${c.name}.png`), clip: c.clip, fullPage: true });
+    const clip = typeof c.clip === 'function' ? await c.clip(p) : c.clip;
+    await p.screenshot({ path: path.join(OUT, `${c.name}.png`), clip, fullPage: true });
     const h = c.hl ? await c.hl(p) : null;
-    meta[c.name] = { w: c.clip.width, h: c.clip.height,
-      hl: h && { x: h.x - c.clip.x, y: h.y - c.clip.y, w: h.width, h: h.height } };
+    meta[c.name] = { w: clip.width, h: clip.height,
+      hl: h && { x: h.x - clip.x, y: h.y - clip.y, w: h.width, h: h.height } };
   }
   fs.writeFileSync(path.join(OUT, 'crops.json'), JSON.stringify(meta, null, 1));
   await b.close();
