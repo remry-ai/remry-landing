@@ -1,4 +1,12 @@
 // Small enhancements. The page works without this file.
+
+// A heading's words, without its Pro tag, on one line.
+const headingText = (h) => {
+  if (!h) return '';
+  const c = h.cloneNode(true);
+  c.querySelectorAll('.pro-tag').forEach((t) => t.remove());
+  return c.textContent.replace(/\s+/g, ' ').trim();
+};
 (() => {
   const MAC = 'https://github.com/remry-ai/remry/releases/latest/download/Remry-macos-arm64.dmg';
   const WIN = 'https://github.com/remry-ai/remry/releases/latest/download/Remry-windows-x64-setup.exe';
@@ -138,7 +146,7 @@
   const buttons = cards.map((card, i) => {
     const b = document.createElement('button');
     b.type = 'button';
-    b.setAttribute('aria-label', `Step ${i + 1}: ${card.querySelector('h3').firstChild.textContent.trim()}`);
+    b.setAttribute('aria-label', `Step ${i + 1}: ${headingText(card.querySelector('h3'))}`);
     b.addEventListener('click', () => {
       const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       list.scrollTo({ left: card.offsetLeft - list.firstElementChild.offsetLeft, behavior: reduce ? 'auto' : 'smooth' });
@@ -178,7 +186,7 @@
     pic.querySelectorAll('source:not([media])').forEach((s) => s.setAttribute('sizes', 'min(1600px, 94vw)'));
     const img = pic.querySelector('img');
     img.removeAttribute('loading');
-    const title = link.closest('li, article, figure')?.querySelector('h3')?.firstChild.textContent.trim() || '';
+    const title = headingText(link.closest('li, article, figure')?.querySelector('h3'));
     return { pic, title, alt: img.alt };
   });
 

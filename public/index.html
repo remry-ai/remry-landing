@@ -31,9 +31,9 @@
   <link rel="icon" href="/icons/icon-small.svg?v=dd78de96" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preload" href="/images/demo-poster.webp?v=1d018859" as="image" type="image/webp">
-  <link rel="stylesheet" href="/styles.css?v=d42c84a5">
+  <link rel="stylesheet" href="/styles.css?v=49dfe21e">
 
-  <script src="/main.js?v=5e424ea4" defer></script>
+  <script src="/main.js?v=7a9288c7" defer></script>
   <!-- Privacy-friendly analytics by Plausible. Its setup is in /analytics.js (the CSP allows no inline scripts). -->
   <script src="/analytics.js?v=ed475155"></script>
   <script async src="https://plausible.io/js/pa-B9hl3Fn7Mvdir2z8viiwY.js"></script>
@@ -114,7 +114,7 @@
     <!-- The first question people ask about the H1 -->
     <section class="answer" aria-labelledby="answer-title">
       <div class="wrap narrow">
-        <p><strong id="answer-title">Doesn’t your agent already have memory?</strong> It does, but it decides what’s worth keeping and summarizes it. Remry keeps your actual notes, and you can open them up and read them.</p>
+        <p><strong id="answer-title">Doesn’t your agent already have memory?</strong> It does, but it decides what’s worth keeping and summarizes it. Remry keeps your actual notes, and you can open them up and read them. Docs and diagrams stay editable, in tried and true formats: Markdown, spreadsheets and Excalidraw.</p>
       </div>
     </section>
 
@@ -124,7 +124,7 @@
         <h2 id="how-title">How it works</h2>
         <ol class="points" tabindex="0" aria-label="How it works, four steps">
           <li>
-            <h3>Prompt once, file anywhere</h3>
+            <h3><span class="line">Prompt once,</span> <span class="line">file anywhere</span></h3>
             <p>Say “Dana moved from Platform to Payments” and your agent updates her page, her team and the org chart. No forms to fill out.</p>
             <a class="zoom" href="/images/org-map-1600.png?v=02b73c88"><span class="sr-only">Open full size: </span>
             <picture>
@@ -135,7 +135,7 @@
             </picture></a>
           </li>
           <li>
-            <h3>Easy to find and recall, for you and your agent</h3>
+            <h3><span class="line">Easy to find and recall,</span> <span class="line">for you and your agent</span></h3>
             <p>Ask “what do I know about Dana?” and get your notes back in your own words, or open her page and read them yourself.</p>
             <a class="zoom" href="/images/person-1600.png?v=3325f256"><span class="sr-only">Open full size: </span>
             <picture>
@@ -146,7 +146,7 @@
             </picture></a>
           </li>
           <li>
-            <h3>Link everything</h3>
+            <h3><span class="line">Links everywhere</span> <span class="line">in and out of Remry</span></h3>
             <p>People have managers, projects have owners and goals have check-ins, so your agent can work out what depends on the payments API.</p>
             <a class="zoom" href="/images/goal-1600.png?v=a956508c"><span class="sr-only">Open full size: </span>
             <picture>
@@ -157,7 +157,7 @@
             </picture></a>
           </li>
           <li>
-            <h3>Follow anything relevant to you <span class="pro-tag">Pro</span></h3>
+            <h3><span class="line">Follow anything</span> <span class="line">relevant to you <span class="pro-tag">Pro</span></span></h3>
             <p>Link a project or wiki page to its PRD, tracker and spreadsheets. Your agent writes one brief, flags where they disagree, and refreshes it when they change.</p>
             <a class="zoom" href="/images/sync-brief-1600.png?v=25b789e6"><span class="sr-only">Open full size: </span>
             <picture>
@@ -246,34 +246,34 @@
         <div class="faq">
           <details>
             <summary>How is this different from a memory server, like Basic Memory?</summary>
-            <p>Those store free text. Remry has org charts, projects and goals built in, so it can answer “which goals are behind pace?”</p>
+            <p>Those give your agent a general-purpose store of linked notes. Remry comes with org charts, project status and goal check-ins built in, so it can answer “which goals are behind pace?” from the data.</p>
           </details>
           <details>
             <summary>How is this different from Obsidian, Notion or Apple Notes with an agent connected?</summary>
-            <p>There you design the structure and keep it tidy. In Remry it’s built in.</p>
+            <p>Your agent can file things there too, but you design the structure first and keep it tidy. In Remry the structure is built in.</p>
           </details>
           <details>
             <summary>How is this different from Linear, Notion or Lattice?</summary>
-            <p>Those hold the team’s shared version. Remry holds yours, privately.</p>
+            <p>Those hold the team’s shared version. Remry acts as your notebook: it holds what’s relevant to you, privately, and keeps it up to date from the source.</p>
           </details>
           <details>
             <summary>Which agents does it work with?</summary>
-            <p>It’s built for Claude desktop, Cowork and Claude&nbsp;Code. The ChatGPT desktop app, Codex CLI and IBM Bob can connect too.</p>
+            <p>Remry is built for Claude first: Claude desktop (Chat and Cowork) and Claude&nbsp;Code. The ChatGPT desktop app, Codex CLI and IBM Bob can connect too, but they don’t get the skill that teaches Claude how the notebook works. Run Cowork sessions on your computer, not in the cloud, so Claude can reach your notebook. The AI features inside the app (Pro) run Claude&nbsp;Code, GitHub Copilot&nbsp;CLI or IBM&nbsp;Bob.</p>
           </details>
           <details>
             <summary>Which platforms does it run on?</summary>
-            <p>Apple silicon Macs and Windows (x64), both code-signed.</p>
+            <p>Apple silicon Macs and Windows (x64). Both are code-signed: the Mac app is notarized by Apple, and the Windows installer is signed by me, James Weatherby.</p>
           </details>
           <details>
             <summary>Can I open it on my phone or another computer?</summary>
-            <p>Yes, privately over <a href="https://tailscale.com">Tailscale</a>, with Pro.</p>
+            <p>Yes, privately, over <a href="https://tailscale.com">Tailscale</a>. Install it on both devices, then choose <strong>Other devices → Turn on</strong> in Remry (a Pro feature). Your notebook stays on your computer, which needs to be awake, and nothing is opened to the internet. See <a href="https://github.com/remry-ai/remry/blob/main/README.md#opening-it-from-another-device">how to set it up</a> and <a href="https://github.com/remry-ai/remry/blob/main/docs/security.md#remote-access-tailnet">how it works</a>.</p>
           </details>
           <details>
-            <summary>Can my IT team review it?</summary>
-            <p>Yes: see <a href="https://github.com/remry-ai/remry/blob/main/docs/security.md">Security details</a>.</p>
+            <summary>Can I use it at my company?</summary>
+            <p>Yes. Remry is designed with security and privacy built in. You can send your security team <a href="https://github.com/remry-ai/remry/blob/main/docs/security.md">Security details</a> to review. It lists what Remry stores, every request it makes to the internet, what it listens on, and how it’s built and signed, each with the code that does it. <a href="https://github.com/remry-ai/remry/blob/main/SECURITY.md">SECURITY.md</a> says how to report a vulnerability. The update check can be turned off with <code>"checkForUpdates": false</code> in Remry’s <code>settings.json</code>, each release carries <code>SHA256SUMS</code>, and <code>remry uninstall</code> removes what Remry set up, leaving your notebooks.</p>
           </details>
         </div>
-        <p class="faq-more"><a href="/faq" data-track="faq-more">More questions, and the full answers</a></p>
+        <p class="faq-more"><a href="/faq" data-track="faq-more">More questions</a></p>
       </div>
     </section>
 
