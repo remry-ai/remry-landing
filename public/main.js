@@ -165,3 +165,81 @@
   }, { passive: true });
   update();
 })();
+
+// Screenshots open in a carousel: tapping any one shows them all full size, starting with it.
+// Arrows, swipes and the keyboard move between them; Escape, the close button or the backdrop
+// closes it. Without this script the links still open each image on its own.
+(() => {
+  const links = [...document.querySelectorAll('a.zoom')];
+  if (!links.length || !window.HTMLDialogElement) return;
+
+  const slides = links.map((link) => {
+    const pic = link.querySelector('picture').cloneNode(true);
+    pic.querySelectorAll('source:not([media])').forEach((s) => s.setAttribute('sizes', 'min(1600px, 94vw)'));
+    const img = pic.querySelector('img');
+    img.removeAttribute('loading');
+    const title = link.closest('li, article, figure')?.querySelector('h3')?.firstChild.textContent.trim() || '';
+    return { pic, title, alt: img.alt };
+  });
+
+  const dialog = document.createElement('dialog');
+  dialog.className = 'viewer';
+  dialog.setAttribute('aria-label', 'Screenshots');
+  dialog.innerHTML = `
+    <div class="viewer-top">
+      <p class="viewer-count" aria-live="polite"></p>
+      <button type="button" class="viewer-close" aria-label="Close">×</button>
+    </div>
+    <div class="viewer-stage"></div>
+    <p class="viewer-caption"><strong></strong> <span></span></p>
+    <button type="button" class="viewer-nav viewer-prev" aria-label="Previous screenshot">‹</button>
+    <button type="button" class="viewer-nav viewer-next" aria-label="Next screenshot">›</button>`;
+  document.body.append(dialog);
+
+  const stage = dialog.querySelector('.viewer-stage');
+  const count = dialog.querySelector('.viewer-count');
+  const capTitle = dialog.querySelector('.viewer-caption strong');
+  const capAlt = dialog.querySelector('.viewer-caption span');
+  let index = 0;
+
+  const show = (i) => {
+    index = (i + slides.length) % slides.length;
+    const s = slides[index];
+    stage.replaceChildren(s.pic);
+    count.textContent = `${index + 1} / ${slides.length}`;
+    capTitle.textContent = s.title;
+    capAlt.textContent = s.alt;
+  };
+
+  links.forEach((link, i) => link.addEventListener('click', (e) => {
+    e.preventDefault();
+    show(i);
+    dialog.showModal();
+    if (window.remryTrack) window.remryTrack('screenshot-open', { screenshot: slides[i].title });
+  }));
+
+  dialog.querySelector('.viewer-close').addEventListener('click', () => dialog.close());
+  dialog.querySelector('.viewer-prev').addEventListener('click', () => show(index - 1));
+  dialog.querySelector('.viewer-next').addEventListener('click', () => show(index + 1));
+  // A click on the backdrop (the dialog itself, outside its children) closes it.
+  dialog.addEventListener('click', (e) => { if (e.target === dialog || e.target === stage) dialog.close(); });
+  dialog.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') show(index - 1);
+    else if (e.key === 'ArrowRight') show(index + 1);
+  });
+
+  // Swipe left or right on touch screens.
+  let startX = null;
+  stage.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') startX = e.clientX; });
+  stage.addEventListener('pointerup', (e) => {
+    if (startX === null) return;
+    const dx = e.clientX - startX;
+    startX = null;
+    if (Math.abs(dx) > 40) show(index + (dx < 0 ? 1 : -1));
+  });
+  stage.addEventListener('pointercancel', () => { startX = null; });
+
+  // Stop the page scrolling behind it.
+  dialog.addEventListener('close', () => document.documentElement.classList.remove('viewer-open'));
+  links.forEach((link) => link.addEventListener('click', () => document.documentElement.classList.add('viewer-open')));
+})();

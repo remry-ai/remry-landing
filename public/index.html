@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Remry · AI memory you can browse and manage</title>
-  <meta name="description" content="Information moves faster than ever, and it’s hard to keep up. Remry files what you tell Claude under the right person, project or goal. Private, local, and no account needed. Free for Mac and Windows.">
+  <meta name="description" content="Information moves faster than ever, and it’s hard to keep up. Use a single prompt to file information against the right person, project or goal. Free for Mac and Windows.">
   <link rel="canonical" href="https://remry.ai/">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#121519">
@@ -14,7 +14,7 @@
   <meta property="og:site_name" content="Remry">
   <meta property="og:url" content="https://remry.ai/">
   <meta property="og:title" content="Remry · AI memory you can browse and manage">
-  <meta property="og:description" content="Browsable, structured memory for Claude: people, teams, projects, goals and notes, linked together on your own computer.">
+  <meta property="og:description" content="Browsable, structured memory for your AI agent: people, teams, projects, goals and notes, linked together on your own computer.">
   <meta property="og:image" content="https://remry.ai/images/og.png?v=aeecbe82">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -23,7 +23,7 @@
   <!-- Twitter / X -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Remry · AI memory you can browse and manage">
-  <meta name="twitter:description" content="Browsable, structured memory for Claude: people, teams, projects, goals and notes, linked together on your own computer.">
+  <meta name="twitter:description" content="Browsable, structured memory for your AI agent: people, teams, projects, goals and notes, linked together on your own computer.">
   <meta name="twitter:image" content="https://remry.ai/images/og.png?v=aeecbe82">
   <meta name="twitter:image:alt" content="Remry: AI memory you can browse and manage. People walking up and down an isometric building made of stairs.">
 
@@ -31,9 +31,9 @@
   <link rel="icon" href="/icons/icon-small.svg?v=dd78de96" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preload" href="/images/demo-poster.webp?v=1d018859" as="image" type="image/webp">
-  <link rel="stylesheet" href="/styles.css?v=ecb34ede">
+  <link rel="stylesheet" href="/styles.css?v=73a87a9c">
 
-  <script src="/main.js?v=4e73d147" defer></script>
+  <script src="/main.js?v=5e424ea4" defer></script>
   <!-- Privacy-friendly analytics by Plausible. Its setup is in /analytics.js (the CSP allows no inline scripts). -->
   <script src="/analytics.js?v=ed475155"></script>
   <script async src="https://plausible.io/js/pa-B9hl3Fn7Mvdir2z8viiwY.js"></script>
@@ -65,7 +65,7 @@
       <div class="wrap hero-grid">
         <div class="hero-copy">
           <h1 id="hero-title"><span class="keep">AI memory you can</span> <span class="keep">browse and manage</span></h1>
-          <p class="lede">Information moves faster than ever, and it’s hard to keep up. Remry files what you tell Claude under the right person, project or goal. Private, local, and no account needed.</p>
+          <p class="lede">Information moves faster than ever, and it’s hard to keep up. Use a single prompt to file information against the right person, project or goal.</p>
           <div class="cta-row">
             <a class="btn btn-primary btn-large" id="download-primary"
                href="https://github.com/remry-ai/remry/releases/latest/download/Remry-macos-arm64.dmg"
@@ -98,10 +98,10 @@
             <div class="window-bar" aria-hidden="true"><span></span><span></span><span></span></div>
             <video id="demo-video" autoplay muted loop playsinline preload="metadata"
                    width="1920" height="1280" poster="/images/demo-poster.webp?v=1d018859"
-                   aria-label="Five prompts to Claude and what each changes in Remry: a new hire in the org chart, a todo and a note from a 1:1, a blocked project, a goal check-in, and a doc with charts.">
+                   aria-label="Five prompts and what each changes in Remry: a new hire in the org chart, a todo and a note from a 1:1, a blocked project, a goal check-in, and a doc with charts.">
               <source src="/images/demo-m.mp4?v=1641f1c7" type="video/mp4" media="(max-width: 640px)">
               <source src="/images/demo.mp4?v=cd35dcc9" type="video/mp4">
-              <img src="/images/demo.gif?v=2eb0e8c2" width="800" height="533" alt="Five prompts to Claude and what each changes in Remry: a new hire in the org chart, a todo and a note from a 1:1, a blocked project, a goal check-in, and a doc with charts.">
+              <img src="/images/demo.gif?v=2eb0e8c2" width="800" height="533" alt="Five prompts and what each changes in Remry: a new hire in the org chart, a todo and a note from a 1:1, a blocked project, a goal check-in, and a doc with charts.">
             </video>
             <div class="demo-controls">
               <button class="demo-toggle" id="demo-toggle" type="button" aria-pressed="false" hidden>Pause</button>
@@ -114,18 +114,18 @@
     <!-- The first question people ask about the H1 -->
     <section class="answer" aria-labelledby="answer-title">
       <div class="wrap narrow">
-        <p><strong id="answer-title">Doesn’t Claude already have memory?</strong> It does, but it decides what’s worth keeping and summarizes it. Remry keeps your actual notes, and you can open them up and read them.</p>
+        <p><strong id="answer-title">Doesn’t your agent already have memory?</strong> It does, but it decides what’s worth keeping and summarizes it. Remry keeps your actual notes, and you can open them up and read them.</p>
       </div>
     </section>
 
-    <!-- How it works: four points with a screenshot each: 4 across, 2x2 on phones -->
+    <!-- How it works: four points with a screenshot each: 4 across, a swipeable row on phones. Tapping a screenshot opens them all in a carousel (main.js) -->
     <section class="section" id="how" aria-labelledby="how-title">
       <div class="wrap">
         <h2 id="how-title">How it works</h2>
         <ol class="points" tabindex="0" aria-label="How it works, four steps">
           <li>
-            <h3>Just tell Claude</h3>
-            <p>Say “Dana moved from Platform to Payments” and Claude updates her page. No more forms to fill out.</p>
+            <h3>Prompt once, file anywhere</h3>
+            <p>Say “Dana moved from Platform to Payments” and your agent updates her page, her team and the org chart. No forms to fill out.</p>
             <a class="zoom" href="/images/org-map-1600.png?v=02b73c88"><span class="sr-only">Open full size: </span>
             <picture>
               <source media="(max-width: 640px)" type="image/webp" srcset="/images/org-map-m.webp?v=2fa7bd27" width="780" height="1240">
@@ -135,8 +135,8 @@
             </picture></a>
           </li>
           <li>
-            <h3>Find it months later</h3>
-            <p>Ask “what do I know about Dana?” and you get your own notes back, in your own words.</p>
+            <h3>Easy to find and recall, for you and your agent</h3>
+            <p>Ask “what do I know about Dana?” and get your notes back in your own words, or open her page and read them yourself.</p>
             <a class="zoom" href="/images/person-1600.png?v=3325f256"><span class="sr-only">Open full size: </span>
             <picture>
               <source media="(max-width: 640px)" type="image/webp" srcset="/images/person-m.webp?v=a03440af" width="780" height="1120">
@@ -146,8 +146,8 @@
             </picture></a>
           </li>
           <li>
-            <h3>Everything’s linked</h3>
-            <p>People have managers, projects have owners and goals have check-ins, so Claude can work out what depends on the payments API.</p>
+            <h3>Link everything</h3>
+            <p>People have managers, projects have owners and goals have check-ins, so your agent can work out what depends on the payments API.</p>
             <a class="zoom" href="/images/goal-1600.png?v=a956508c"><span class="sr-only">Open full size: </span>
             <picture>
               <source media="(max-width: 640px)" type="image/webp" srcset="/images/goal-m.webp?v=dfd8c1be" width="780" height="1560">
@@ -157,8 +157,8 @@
             </picture></a>
           </li>
           <li>
-            <h3>Briefs that keep up <span class="pro-tag">Pro</span></h3>
-            <p>Link a project or wiki page to its PRD, tracker and spreadsheets. Claude writes one brief, flags where they disagree, and refreshes it when they change.</p>
+            <h3>Follow anything relevant to you <span class="pro-tag">Pro</span></h3>
+            <p>Link a project or wiki page to its PRD, tracker and spreadsheets. Your agent writes one brief, flags where they disagree, and refreshes it when they change.</p>
             <a class="zoom" href="/images/sync-brief-1600.png?v=25b789e6"><span class="sr-only">Open full size: </span>
             <picture>
               <source media="(max-width: 640px)" type="image/webp" srcset="/images/sync-brief-m.webp?v=f4bb500e" width="780" height="1400">
@@ -186,7 +186,7 @@
           </li>
           <li>
             <h3>No AI keys</h3>
-            <p>Claude works on it from outside, and the AI features in the app run your own assistant. Whatever your assistant reads goes to its provider.</p>
+            <p>Your agent works on it from outside, and the AI features in the app run your own agent. Whatever your agent reads goes to its provider.</p>
           </li>
         </ul>
         <p class="trust-more">No analytics, and nothing sent about you. <a href="https://github.com/remry-ai/remry/blob/main/docs/security.md#outbound-network">Everything Remry sends over the network</a></p>
@@ -207,7 +207,7 @@
               <li>Goals with check-ins and charts</li>
               <li>Notes, todos, wiki pages and docs with charts</li>
               <li>Spreadsheets, and 3 Excalidraw drawings per notebook</li>
-              <li>Full-text search, and “what do I know about X” from Claude</li>
+              <li>Full-text search, and “what do I know about X” from your agent</li>
               <li>PDF export of docs and wiki pages</li>
               <li>Hourly local backups</li>
             </ul>
@@ -215,7 +215,7 @@
               <a class="btn btn-primary" href="https://github.com/remry-ai/remry/releases/latest/download/Remry-macos-arm64.dmg" data-track="download-mac" data-platform="mac">Mac (Apple silicon)</a>
               <a class="btn btn-ghost" href="https://github.com/remry-ai/remry/releases/latest/download/Remry-windows-x64-setup.exe" data-track="download-windows" data-platform="windows">Windows</a>
             </div>
-            <p class="fine">Then connect Claude: on a Mac, add the Remry plugin in Cowork’s <strong>Customize</strong> panel. On Windows, use the app’s <strong>Connect</strong> menu, which works on a Mac too. <a href="https://github.com/remry-ai/remry/blob/main/docs/INSTALL.md#2-connect-claude">Guide</a></p>
+            <p class="fine">Then connect your agent: on a Mac, add the Remry plugin in Cowork’s <strong>Customize</strong> panel. On Windows, use the app’s <strong>Connect</strong> menu, which works on a Mac too. <a href="https://github.com/remry-ai/remry/blob/main/docs/INSTALL.md#2-connect-claude">Guide</a></p>
           </article>
 
           <article class="plan plan-pro">
@@ -226,7 +226,7 @@
             </p>
             <p class="price-note">Founding price, locked in while you renew. Goes to $80&nbsp;CAD / $60&nbsp;USD later.</p>
             <ul class="checks">
-              <li><strong>AI in the app:</strong> chat about any page, <code>/ask</code> your notebook, and turn a PDF into a doc, run by your own AI assistant</li>
+              <li><strong>AI in the app:</strong> chat about any page, <code>/ask</code> your notebook, and turn a PDF into a doc, run by your own agent</li>
               <li><strong>Sync docs:</strong> briefs you can refresh from their sources in one click</li>
               <li><strong>Unlimited drawings</strong></li>
               <li><strong>Branding:</strong> your organization’s colours and icon, on screen and in PDFs</li>
@@ -246,11 +246,11 @@
         <div class="faq">
           <details>
             <summary>How is this different from a memory server, like Basic Memory?</summary>
-            <p>Those give Claude a general-purpose store of linked notes. Remry comes with org charts, project status and goal check-ins built in, so it can answer “which goals are behind pace?” from the data.</p>
+            <p>Those give your agent a general-purpose store of linked notes. Remry comes with org charts, project status and goal check-ins built in, so it can answer “which goals are behind pace?” from the data.</p>
           </details>
           <details>
             <summary>How is this different from Obsidian, Notion or Apple Notes with an assistant connected?</summary>
-            <p>Claude can file things there too, but you design the structure first and keep it tidy. In Remry the structure is built in.</p>
+            <p>Your agent can file things there too, but you design the structure first and keep it tidy. In Remry the structure is built in.</p>
           </details>
           <details>
             <summary>How is this different from Linear, Notion or Lattice?</summary>
@@ -270,7 +270,7 @@
           </details>
           <details>
             <summary>What happens if my Pro license lapses?</summary>
-            <p>AI in the app, branding and other devices lock. You can’t start a new sync doc, use Sync now or add a fourth drawing. Your sync docs and drawings stay: Claude can still refresh a sync doc, and drawings stay editable. Nothing else changes, and no data is lost.</p>
+            <p>AI in the app, branding and other devices lock. You can’t start a new sync doc, use Sync now or add a fourth drawing. Your sync docs and drawings stay: your agent can still refresh a sync doc, and drawings stay editable. Nothing else changes, and no data is lost.</p>
           </details>
           <details>
             <summary>Where is my data?</summary>
@@ -279,10 +279,6 @@
           <details>
             <summary>Can my IT team review it?</summary>
             <p>Yes. <a href="https://github.com/remry-ai/remry/blob/main/docs/security.md">Security details</a> lists what Remry stores, every request it makes to the internet, what it listens on, and how it’s built and signed, each with the code that does it. <a href="https://github.com/remry-ai/remry/blob/main/SECURITY.md">SECURITY.md</a> says how to report a vulnerability. The update check can be turned off with <code>"checkForUpdates": false</code> in Remry’s <code>settings.json</code>, each release carries <code>SHA256SUMS</code>, and <code>remry uninstall</code> removes what Remry set up, leaving your notebooks.</p>
-          </details>
-          <details>
-            <summary>Who makes it?</summary>
-            <p>Me, <a href="https://jweatherby.dev">Jamie</a>. I took on four new teams and was drowning in information. Who owned what, why we’d picked that vendor. None of the tools I tried worked for me, so I built one. I manage engineering teams in Toronto, and I run my work and home life out of Remry. The code is public on <a href="https://github.com/remry-ai/remry">GitHub</a>, and it changes often.</p>
           </details>
         </div>
       </div>

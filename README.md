@@ -3,11 +3,14 @@
 The marketing site for [Remry](https://github.com/remry-ai/remry): one static page, no build step.
 Product claims come from Remry's README; keep them in step with it.
 
+In copy, say "your agent" rather than "Claude". Name Claude products only where it's a fact
+about compatibility, such as which apps Remry works with.
+
 ```
 public/
 ├── index.html      the page
 ├── styles.css      light and dark themes (tokens on :root)
-├── main.js         picks the visitor's download (phones: send the link), the demo's pause button, analytics events
+├── main.js         picks the visitor's download (phones: send the link), the demo's pause button, the screenshot carousel, analytics events
 ├── analytics.js    sets up Plausible and `remryTrack`, which main.js sends events through
 ├── _headers        Cloudflare Pages headers: CSP and caching
 ├── images/         screenshots and the demo, recorded from the app (see Images), plus og.png
@@ -37,7 +40,12 @@ page, with the address filled in. The hero's "Follow along" button links to that
 ## Blog
 
 The page links to the blog from the top bar and the footer, sent as `blog-nav` and `blog-all`.
-"Why I built it" is the answer to "Who makes it?" in the FAQ.
+
+## Screenshots
+
+Tapping any screenshot (`a.zoom`) opens all of them in a full-screen carousel, starting with that
+one, built by `main.js` on a `<dialog>`. Arrows, swipes and the arrow keys move between them. Opens
+are sent as `screenshot-open`. Without JavaScript each link opens its own image.
 
 ## Run it locally
 
