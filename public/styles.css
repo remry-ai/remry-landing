@@ -229,6 +229,10 @@ code { font-family: var(--mono); font-size: 0.88em; overflow-wrap: anywhere; }
 }
 .trust li { border-top: 1px solid var(--night-border); padding-top: 16px; }
 .trust h3 { font-size: 1.05rem; }
+.trust-icon {
+  display: block; width: 40px; height: 40px; padding: 8px; margin-bottom: 14px;
+  border: 1px solid var(--night-border); border-radius: 10px; background: var(--night-2); color: var(--night-text);
+}
 .trust p { color: var(--night-muted); margin: 0; font-size: 0.97rem; }
 .trust-more { color: var(--night-muted); margin: 28px 0 0; font-size: 0.97rem; }
 .trust-more a { color: var(--night-text); }
