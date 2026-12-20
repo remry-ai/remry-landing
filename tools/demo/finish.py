@@ -70,26 +70,30 @@ sheet = {"columns": [{"title": "Tool"}, {"title": "Owner"}, {"title": "Seats"},
                   ["Total", "", "=SUM(C1:C5)", "=SUM(D1:D5)", "=D6/C6", ""]]}
 ids["Software"] = call("page.create", title="Software", bodyType="sheet", content=json.dumps(sheet))["id"]
 
-# 9. A drawing: the checkout architecture, as Claude writes it (a skeleton the app lays out).
+# 9. A drawing: the customer journey, as your agent writes it (a skeleton the app lays out).
 blue, green, grey = "#a5d8ff", "#b2f2bb", "#e9ecef"
 # Placed in a compact grid (x, y) rather than one long row, so it reads on a phone too.
 box = lambda i, t, c, x, y: {"type": "rectangle", "id": i, "label": {"text": t}, "x": x, "y": y,
                              "backgroundColor": c, "fillStyle": "solid"}
 drawing = {"skeleton": [
-    box("app", "Web and mobile", grey, 0, 0), box("gw", "API gateway", green, 230, 0),
-    box("co", "Checkout service", blue, 230, 140),
-    box("pay", "Payments API v2", blue, 0, 290), box("fraud", "Fraud scoring", blue, 230, 290),
-    box("db", "Orders DB", green, 460, 290),
-    {"type": "ellipse", "id": "stripe", "label": {"text": "Stripe"}, "x": 10, "y": 430,
-     "backgroundColor": grey, "fillStyle": "solid"},
-    {"type": "arrow", "start": {"id": "app"}, "end": {"id": "gw"}},
-    {"type": "arrow", "start": {"id": "gw"}, "end": {"id": "co"}},
-    {"type": "arrow", "start": {"id": "co"}, "end": {"id": "pay"}, "label": {"text": "charge"}},
-    {"type": "arrow", "start": {"id": "co"}, "end": {"id": "fraud"}, "label": {"text": "score"}},
-    {"type": "arrow", "start": {"id": "co"}, "end": {"id": "db"}},
-    {"type": "arrow", "start": {"id": "pay"}, "end": {"id": "stripe"}}]}
-ids["Checkout architecture"] = call("page.create", title="Checkout architecture", bodyType="drawing",
-                                    content=json.dumps(drawing))["id"]
+    box("ads", "Ads and social", grey, 0, 0), box("news", "Newsletter", grey, 230, 0),
+    box("web", "Webinar", grey, 460, 0),
+    box("site", "Website", blue, 230, 140),
+    box("signup", "Free trial", blue, 0, 290), box("call", "Sales call", blue, 230, 290),
+    box("demo", "Product demo", blue, 460, 290),
+    {"type": "ellipse", "id": "cust", "label": {"text": "Customer"}, "x": 240, "y": 430,
+     "backgroundColor": green, "fillStyle": "solid"},
+    {"type": "arrow", "start": {"id": "ads"}, "end": {"id": "site"}},
+    {"type": "arrow", "start": {"id": "news"}, "end": {"id": "site"}},
+    {"type": "arrow", "start": {"id": "web"}, "end": {"id": "site"}},
+    {"type": "arrow", "start": {"id": "site"}, "end": {"id": "signup"}, "label": {"text": "try"}},
+    {"type": "arrow", "start": {"id": "site"}, "end": {"id": "call"}, "label": {"text": "talk"}},
+    {"type": "arrow", "start": {"id": "site"}, "end": {"id": "demo"}},
+    {"type": "arrow", "start": {"id": "signup"}, "end": {"id": "cust"}},
+    {"type": "arrow", "start": {"id": "call"}, "end": {"id": "cust"}},
+    {"type": "arrow", "start": {"id": "demo"}, "end": {"id": "cust"}}]}
+ids["Customer journey"] = call("page.create", title="Customer journey", bodyType="drawing",
+                               content=json.dumps(drawing))["id"]
 
 json.dump(ids, open(os.path.join(HERE, "ids.json"), "w"), indent=1)
 print("finished", len(ids))
