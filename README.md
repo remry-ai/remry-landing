@@ -91,6 +91,8 @@ they follow the current layout. `tools/demo/build.sh` remakes all of them:
    `render(t)`, so no frame is half drawn), once at desktop size (960×640) and once at phone
    size (390×660, with narrower crops and fewer pieces).
 4. It writes everything the page uses into `public/images` (`images.py`).
+5. It writes the same demo as a GIF, 880 wide, to the Remry clone's `docs/images/demo.gif` for
+   Remry's README. Commit that in the Remry repo.
 
 It needs a Remry clone beside this repo (or `REMRY_REPO`) with `bun install` and
 `bunx prisma generate` run, plus Playwright, ffmpeg and Python 3 with Pillow. Run it after a
