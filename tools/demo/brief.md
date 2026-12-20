@@ -6,7 +6,7 @@ One-page checkout for web and mobile, with Apple Pay at launch and saved cards f
 
 ## Timeline
 
-Launch is **12 Nov** (PRD). Linear has the last milestone due **30 Oct**, and 14 of 22 issues are done. The payments API v2 cut-over has to land first (Linear).
+Launch is **12 Nov** (PRD). Linear has the last milestone due **30 Oct**, and 14 of 22 issues are done. The annual pricing change has to land first (Linear).
 
 ## Pricing
 
