@@ -61,7 +61,7 @@ const headingText = (h) => {
       send.id = primary.id;
       send.className = primary.className;
       send.dataset.track = 'send-to-computer';
-      send.innerHTML = '<span class="btn-label">Send it to my computer</span><span class="btn-sub">Mac or Windows · free</span>';
+      send.innerHTML = '<span class="btn-label">Send a link to download later</span><span class="btn-sub">Mac or Windows · free</span>';
       primary.replaceWith(send);
       alt.textContent = 'Remry runs on your computer. Send yourself the link, or follow along and install it later.';
       alt.setAttribute('aria-live', 'polite');

@@ -26,7 +26,7 @@ renew) and the later price ($80 CAD / $60 USD) as a future price, not struck thr
 ## Phones
 
 Remry runs on a Mac or Windows computer, so on a phone `main.js` turns the hero's main button into
-**Send it to my computer**: it opens the phone's share sheet (`navigator.share`) with
+**Send a link to download later**: it opens the phone's share sheet (`navigator.share`) with
 `https://remry.ai/`, so people can send it to themselves however they like. Where there's no share
 sheet it copies the link and says so. Nothing is collected and there's no backend. Clicks are sent
 as `send-to-computer`. Linux visitors get "Get it for Mac or Windows", which jumps to
