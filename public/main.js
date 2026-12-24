@@ -82,7 +82,7 @@ const headingText = (h) => {
   if (video && toggle) {
     toggle.hidden = false;
     // Phones get the demo recorded at phone width (its <source> has a media query); match its poster.
-    if (window.matchMedia('(max-width: 640px)').matches) video.poster = '/images/demo-poster-m.webp?v=c9cac9ec';
+    if (window.matchMedia('(max-width: 640px)').matches) video.poster = '/images/demo-poster-m.webp?v=a0c5cc2b';
     const sync = () => {
       const paused = video.paused;
       toggle.textContent = paused ? 'Play' : 'Pause';

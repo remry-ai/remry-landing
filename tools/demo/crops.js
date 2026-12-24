@@ -12,6 +12,11 @@ const expandPriya = async (p) => {
   await p.waitForTimeout(500);
 };
 const box = async (p, sel) => p.locator(sel).first().boundingBox();
+// A doc section: from its heading down, so the crop never starts mid-paragraph.
+const section = (title, height) => async (p) => {
+  const h = await p.locator('h2', { hasText: title }).first().boundingBox();
+  return { x: 33, y: Math.round(h.y) - 16, width: 640, height };
+};
 
 // Each crop: the page, the rectangle (CSS pixels in a 1280×800 window, panel 380 wide), and
 // optionally what to ring in it.
@@ -24,17 +29,21 @@ const CROPS = [
       return { x: 20, y: Math.round(h.y) - 14, width: 420, height: 98 }; } },
   { name: 'dana-todo', path: `/app/people/${ids['Dana Park']}`, clip: { x: 912, y: 54, width: 368, height: 84 } },
   { name: 'dana-note', path: `/app/people/${ids['Dana Park']}`, clip: { x: 912, y: 160, width: 368, height: 90 } },
-  { name: 'sr-head', path: `/app/projects/${ids['Search rewrite']}`, clip: { x: 20, y: 78, width: 300, height: 34 } },
-  { name: 'sr-panel', path: `/app/projects/${ids['Search rewrite']}`, clip: { x: 912, y: 54, width: 368, height: 166 } },
+  { name: 'sr-head', path: `/app/projects/${ids['Website redesign']}`, clip: { x: 20, y: 78, width: 300, height: 34 } },
+  { name: 'sr-panel', path: `/app/projects/${ids['Website redesign']}`, clip: { x: 912, y: 54, width: 368, height: 166 } },
   { name: 'timeline', path: '/app/projects', clip: { x: 32, y: 365, width: 836, height: 149 },
-    hl: async () => ({ x: 34, y: 466, width: 832, height: 46 }) },
-  { name: 'goal-head', path: `/app/goals/${ids['Cut p95 latency to 200ms']}`, clip: { x: 20, y: 80, width: 360, height: 32 } },
-  { name: 'goal-progress', path: `/app/goals/${ids['Cut p95 latency to 200ms']}`, clip: { x: 20, y: 262, width: 850, height: 66 } },
-  { name: 'goal-chart', path: `/app/goals/${ids['Cut p95 latency to 200ms']}`, clip: { x: 24, y: 340, width: 620, height: 300 } },
-  { name: 'goal-checkins', path: `/app/goals/${ids['Cut p95 latency to 200ms']}`, clip: { x: 24, y: 664, width: 520, height: 120 },
-    hl: async () => ({ x: 26, y: 698, width: 450, height: 26 }) },
-  { name: 'doc-delivery', path: `/app/groups/${ids.Platform}?doc=${ids['Q3 review']}`, clip: { x: 33, y: 398, width: 640, height: 348 } },
-  { name: 'doc-reliability', path: `/app/groups/${ids.Platform}?doc=${ids['Q3 review']}`, clip: { x: 33, y: 800, width: 640, height: 345 } },
+    // The blocked project's row, found by its name.
+    hl: async (p) => { const r = await p.getByText('Website redesign', { exact: true }).first().boundingBox();
+      return { x: 34, y: r.y - 8, width: 832, height: 46 }; } },
+  { name: 'goal-head', path: `/app/goals/${ids['Grow the newsletter to 20,000']}`, clip: { x: 20, y: 80, width: 470, height: 32 } },
+  { name: 'goal-progress', path: `/app/goals/${ids['Grow the newsletter to 20,000']}`, clip: { x: 20, y: 262, width: 850, height: 66 } },
+  { name: 'goal-chart', path: `/app/goals/${ids['Grow the newsletter to 20,000']}`, clip: { x: 24, y: 340, width: 620, height: 300 } },
+  { name: 'goal-checkins', path: `/app/goals/${ids['Grow the newsletter to 20,000']}`, clip: { x: 24, y: 664, width: 520, height: 120 },
+    // The newest check-in, found by its comment (its value also shows above, in the progress).
+    hl: async (p) => { const r = await p.getByText('The webinar brought in another').first().boundingBox();
+      return { x: 26, y: r.y - 5, width: 500, height: r.height + 10 }; } },
+  { name: 'doc-campaigns', path: `/app/groups/${ids.Marketing}?doc=${ids['Q3 review']}`, clip: section('Campaigns', 364) },
+  { name: 'doc-audience', path: `/app/groups/${ids.Marketing}?doc=${ids['Q3 review']}`, clip: section('Audience', 364) },
 ];
 
 (async () => {

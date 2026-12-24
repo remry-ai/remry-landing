@@ -48,21 +48,21 @@ const META = {};
 
 // Each example: the prompt, and the pieces it changed, as columns of [crop, width, tag].
 const SCENES = [
-  { prompt: 'Dana Park joined as a senior engineer, on Platform, reporting to Priya.',
+  { prompt: 'Dana Park joined as our events manager, on Marketing, reporting to Priya.',
     d: [[['org-chart', 400, 'Org']], [['dana-groups', 360, 'Dana Park']]],
     m: [['org-chart', 350, 'Org'], ['dana-groups', 350, 'Dana Park']] },
-  { prompt: 'Note that Dana wants to lead the migration. Remind me to book a 1:1 with her.',
+  { prompt: 'Note that Dana wants to lead the customer research. Remind me to book a 1:1 with her.',
     d: [[['dana-todo', 400, 'Todos · Dana Park'], ['dana-note', 400, 'Notes · Dana Park']]],
     m: [['dana-todo', 350, 'Todos · Dana Park'], ['dana-note', 350, 'Notes · Dana Park']] },
-  { prompt: 'The search rewrite is blocked on the new index. Note it, and remind me to chase Tom.',
-    d: [[['timeline', 560, 'Projects']], [['sr-head', 300, 'Search rewrite'], ['sr-panel', 330, '']]],
-    m: [['sr-head', 300, 'Search rewrite'], ['sr-panel', 350, '']] },
-  { prompt: 'Platform’s latency is at 310ms now. Read replicas took another 80ms off.',
-    d: [[['goal-head', 340, 'Goal'], ['goal-chart', 440, '']], [['goal-checkins', 400, 'Check-ins']]],
+  { prompt: 'The website redesign is blocked on the brand guidelines. Note it, and remind me to chase Tom.',
+    d: [[['timeline', 560, 'Projects']], [['sr-head', 300, 'Website redesign'], ['sr-panel', 330, '']]],
+    m: [['sr-head', 300, 'Website redesign'], ['sr-panel', 350, '']] },
+  { prompt: 'The newsletter is at 14,200 subscribers now. The webinar brought in another 1,800.',
+    d: [[['goal-head', 400, 'Goal'], ['goal-chart', 440, '']], [['goal-checkins', 400, 'Check-ins']]],
     m: [['goal-head', 330, 'Goal'], ['goal-chart', 350, ''], ['goal-checkins', 350, 'Check-ins']] },
-  { prompt: 'Write up Platform’s quarter as a doc: delivery and reliability, with charts.',
-    d: [[['doc-delivery', 430, 'Doc · Q3 review']], [['doc-reliability', 430, '']]],
-    m: [['doc-delivery', 350, 'Doc · Q3 review'], ['doc-reliability', 350, '']] },
+  { prompt: 'Write up Marketing’s quarter as a doc: campaigns and audience, with charts.',
+    d: [[['doc-campaigns', 430, 'Doc · Q3 review']], [['doc-audience', 430, '']]],
+    m: [['doc-campaigns', 350, 'Doc · Q3 review'], ['doc-audience', 350, '']] },
 ];
 
 const clamp = (x) => Math.max(0, Math.min(1, x));
@@ -78,7 +78,7 @@ const build = () => {
   for (const s of SCENES) {
     const el = document.createElement('div'); el.className = 'scene';
     const p = document.createElement('div'); p.className = 'prompt';
-    p.innerHTML = '<div class="lbl">You → Claude</div><div class="you"><span class="typed"></span><i class="caret"></i><span class="rest"></span></div><div class="done">✓ Filed in Remry</div>';
+    p.innerHTML = '<div class="lbl">You → Your agent</div><div class="you"><span class="typed"></span><i class="caret"></i><span class="rest"></span></div><div class="done">✓ Filed in Remry</div>';
     p.querySelector('.rest').textContent = s.prompt; // laid out in full before it's measured
     el.appendChild(p);
     const cards = document.createElement('div'); cards.className = 'cards';
@@ -105,7 +105,8 @@ const build = () => {
     total += dur;
   }
   const end = document.createElement('div'); end.className = 'end';
-  end.innerHTML = '<img src="../../public/icons/icon.svg" alt=""><h1>AI memory you can<br>browse and manage</h1><p>remry.ai</p>';
+  const title = PHONE ? 'Local AI memory<br>you can browse<br>and manage' : 'Local AI memory you can<br>browse and manage';
+  end.innerHTML = `<img src="../../public/icons/icon.svg" alt=""><h1>${title}</h1><p>remry.ai</p>`;
   document.body.appendChild(end);
   timeline.push({ end, start: total, dur: 2.8 }); total += 2.8;
 };
