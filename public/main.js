@@ -27,7 +27,7 @@ const headingText = (h) => {
   const sendLink = async (button, status) => {
     if (navigator.share) {
       try {
-        await navigator.share({ title: 'Remry', text: 'Remry: AI memory you can browse and manage', url: LINK });
+        await navigator.share({ title: 'Remry', text: 'Remry: local AI memory you can browse and manage', url: LINK });
       } catch { /* closed the share sheet */ }
       return;
     }

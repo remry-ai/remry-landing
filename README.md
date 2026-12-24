@@ -71,8 +71,8 @@ remry-landing → Custom domains → `remry.ai` (and `www.remry.ai`, redirecting
 
 Plausible (no cookies, no personal data). `index.html` loads `public/analytics.js`, which sets up
 Plausible's queue, then Plausible's script; `public/_headers` allows https://plausible.io in
-`script-src` and `connect-src`. Download, newsletter, Buy Pro, blog and phone "Send it to my
-computer" clicks are sent as custom events named by their `data-track` attributes (links and
+`script-src` and `connect-src`. Download, newsletter, Buy Pro, blog and phone "Send a link to download
+later" clicks are sent as custom events named by their `data-track` attributes (links and
 buttons); add those names as goals in Plausible to see them.
 
 ## Images
@@ -102,5 +102,6 @@ UI change, check the images, and commit `public/images`.
 Images are cached for a week, so every local link carries a hash of its file
 (`/images/demo.mp4?v=8655170d`). `build.sh` updates them; after changing any other file in
 `public/` by hand, run `python3 tools/version.py`. A link only changes when its file does.
-`og:image` and `twitter:image` are full URLs, which it leaves alone: after replacing `og.png`, set
+The link preview, `og.png`, is drawn from `tools/og/og.html`: run `node tools/og/render.js` after
+changing it. `og:image` and `twitter:image` are full URLs, which it leaves alone: after replacing `og.png`, set
 their `?v=` by hand to the first 8 characters of `sha256sum public/images/og.png`.
